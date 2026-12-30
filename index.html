@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>People & Places HQ</title>
+<meta name="claude:search" content="Website for People & Places HQ, a student architecture project for a developer's headquarters built around four round courtyards. Visitors go floor by floor, open named rooms in a 3D model, read the concept, zoom into plans, sections and elevations, and browse the shots and presentation panels. Warm rose and timber colours, made for phone and desktop.">
+<meta name="description" content="A headquarters for people and the places they share. Student architecture project by Mariam Ahmed and Ihab Ahmed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c99f8d'/%3E%3Cpath d='M13 27 18 5h4l-5 22z' fill='%2322110c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Red Hat Display';font-weight:700;font-style:normal;font-display:swap;src:url(f/d-700-normal.woff2)}
+@font-face{font-family:'Red Hat Display';font-weight:700;font-style:italic;font-display:swap;src:url(f/d-700-italic.woff2)}
+@font-face{font-family:'Red Hat Display';font-weight:800;font-style:italic;font-display:swap;src:url(f/d-800-italic.woff2)}
+@font-face{font-family:'Red Hat Text';font-weight:400;font-display:swap;src:url(f/t-400.woff2)}
+@font-face{font-family:'Red Hat Text';font-weight:500;font-display:swap;src:url(f/t-500.woff2)}
+@font-face{font-family:'Red Hat Text';font-weight:700;font-display:swap;src:url(f/t-700.woff2)}
+:root{color-scheme:light;--paper:#fcf9f4;--rose:#c99f8d;--pale:#eedfd5;--ink:#22110c;--soft:#61483e;--wood:#973c1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Red Hat Text',Avenir,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',Avenir,'Segoe UI',sans-serif;line-height:1.06;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-style:italic;font-weight:800}h1:focus{outline:0}
+h2{font-size:clamp(24px,3vw,32px);font-style:italic;font-weight:700}
+h3{font-size:18px;font-weight:700;line-height:1.2;letter-spacing:0}
+p,ol,ul,figure,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px}
+[hidden]{display:none!important}
+.w{max-width:1240px;margin:auto;padding-inline:20px}
+.sub{color:var(--soft);max-width:60ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:6px;background:var(--wood);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#7c2f12}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--rose)}
+#top .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+#top b{font:italic 800 20px 'Red Hat Display',Avenir,sans-serif}
+#top a{text-decoration:none;display:flex;align-items:center;min-height:44px}
+#nav{display:flex;gap:20px;white-space:nowrap;font-weight:500}
+#nav a{border-bottom:3px solid transparent;border-top:3px solid transparent}
+#nav a:hover,#nav [aria-current]{border-bottom-color:var(--ink)}
+#mb{display:none;min-height:44px;padding:0 16px;margin-right:-6px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700}
+@media(max-width:1040px){#nav{display:none}#mb{display:block}}
+</style>
+<header id="top"><div class="w"><a href="#home"><b>People & Places HQ</b></a><nav id="nav" aria-label="Main"></nav><button id="mb" aria-haspopup="dialog">Menu</button></div></header>
+
+<style>
+.hero{position:relative;height:min(62vh,600px);background:#b9cbe0;overflow:hidden}
+.hero>img{width:100%;height:100%;object-fit:cover}
+.hero>img.logo{height:auto;object-fit:contain;position:absolute;left:max(20px,calc(50% - 600px));top:6%;width:clamp(170px,24vw,330px)}
+@media(min-width:801px){.hero>img.logo{left:17%}}
+.intro{background:var(--rose)}
+.intro .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 56px;padding-block:36px 40px;align-items:end}
+.intro p{margin-bottom:18px}
+.go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:44px 56px}
+.go a{text-decoration:none;display:block}
+.go a:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.go .im{overflow:hidden;border-radius:6px;aspect-ratio:16/10;background:var(--pale)}
+.go a:first-child .im{flex:1;aspect-ratio:auto;min-height:220px}
+.go img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.go a:hover img{transform:scale(1.04)}
+@media(min-width:801px){.go a:nth-child(6){grid-column:span 2;display:flex;flex-direction:column}.go a:nth-child(6) .im{aspect-ratio:auto;flex:1 1 0}}
+.go h2{font-size:21px;margin-top:12px}.go p{color:var(--soft);font-size:15px;line-height:1.4;margin-top:3px}
+@media(max-width:800px){
+.hero{height:min(50vh,440px)}.hero>img{object-position:38% 50%}.hero>img.logo{width:178px;top:16px}
+.intro .w{grid-template-columns:minmax(0,1fr);padding-block:24px 28px}.intro p{margin-bottom:14px}
+.go{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding-block:28px 40px}
+.go a:first-child .im{min-height:0;aspect-ratio:16/9;flex:none}.go a:last-child{grid-column:span 2}.go a:last-child .im{aspect-ratio:16/7}.go h2{font-size:18px;margin-top:9px}.go p{font-size:14px}}
+</style>
+<main id="v-home">
+<div class="hero"><img src="a/hero.webp" width="2400" height="1219" alt="The garden side of the headquarters above a round courtyard, with ten people standing in it"><img class="logo" src="a/logo.webp" width="900" height="468" alt="people & places. authentic living experiences"></div>
+<div class="intro"><div class="w"><h1 tabindex="-1">A headquarters for people and the places they share</h1><div><p>One building where clients, designers and teams share four round courtyards, gardens and light.</p><a class="btn" href="#model">Walk through it in 3D</a></div></div></div>
+<div class="go w" id="go"></div>
+</main>
+
+<style>
+.film{background:var(--ink)}.film video{display:block;width:100%;max-width:1240px;margin:auto;aspect-ratio:16/9;max-height:calc(100vh - 100px);background:#000}
+#vm{margin-top:14px;color:var(--soft)}
+#vc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;padding-block:14px 56px}
+#vc button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;border-bottom:1px solid #dcc8bb;font-weight:700;line-height:1.25}
+#vc small{display:block;font-size:14px;font-weight:400;color:var(--soft)}#vc i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums;color:var(--soft)}
+#vc button:hover,#vc [aria-current=true]{color:var(--wood)}#vc [aria-current=true]{border-bottom:3px solid var(--wood)}
+@media(max-width:800px){#vc{grid-template-columns:minmax(0,1fr)}#vc button{min-height:56px}}
+</style>
+<main id="v-video" hidden><div class="w"><div class="head"><h1 tabindex="-1">Walkthrough video</h1><p class="sub">A tour of the headquarters from sunrise to night, in 80 seconds. The video has no sound.</p></div></div>
+<div class="film"><video id="vd" controls playsinline muted preload="none" poster="a/film.webp" aria-label="Walkthrough video of the building"></video></div>
+<div class="w"><p id="vm" role="status" hidden></p><h2 style="padding-top:30px">Go to a place</h2><div id="vc"><button data-s="0"><span>Sunrise from above<small>Outside</small></span><i>0:00</i></button><button data-s="5.3"><span>Entrance garden<small>Outside</small></span><i>0:05</i></button><button data-s="9.7"><span>Main entrance<small>Outside</small></span><i>0:09</i></button><button data-s="13.8"><span>Reception<small>Ground floor</small></span><i>0:13</i></button><button data-s="19"><span>Public lounge<small>Ground floor</small></span><i>0:19</i></button><button data-s="22.7"><span>Main spiral stair<small>Ground floor</small></span><i>0:22</i></button><button data-s="27.8"><span>Circular courtyard<small>Ground floor</small></span><i>0:27</i></button><button data-s="32.3"><span>Café<small>Ground floor</small></span><i>0:32</i></button><button data-s="37.5"><span>Client lounge<small>Ground floor</small></span><i>0:37</i></button><button data-s="41.9"><span>Sales and marketing<small>First floor</small></span><i>0:41</i></button><button data-s="45.9"><span>Team offices<small>First floor</small></span><i>0:45</i></button><button data-s="51"><span>Presentation room<small>First floor</small></span><i>0:51</i></button><button data-s="54.8"><span>Design studio<small>Second floor</small></span><i>0:54</i></button><button data-s="59.2"><span>Boardroom<small>Fourth floor</small></span><i>0:59</i></button><button data-s="64.3"><span>Executive office<small>Fourth floor</small></span><i>1:04</i></button><button data-s="69"><span>South garden<small>Outside</small></span><i>1:09</i></button><button data-s="73.5"><span>The facade at night<small>Outside</small></span><i>1:13</i></button></div></div></main>
+
+<style>
+.head{padding-block:36px 26px}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 20px;margin-inline:-20px}
+.pick button{flex:none;min-height:46px;padding:0 18px;border-radius:6px;background:var(--pale);font-weight:700}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+.fl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 48px;padding-bottom:56px;align-items:start}
+.pic{display:block;width:100%;position:relative;background:#fff;border-radius:6px;overflow:hidden}
+.pic img{width:100%}
+.pic span{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-weight:700;background:var(--pale)}
+.pic span i{flex:none;font-style:normal;color:var(--wood)}
+.rooms{margin-top:22px;border-top:2px solid var(--ink)}
+.rooms a{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:48px;padding:7px 0;border-bottom:1px solid #dcc8bb;text-decoration:none;line-height:1.3}
+.rooms a:hover{color:var(--wood)}
+.rooms small{flex:none;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.fine{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:800px){.head{padding-block:26px 18px}.fl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-floors" hidden><div class="w">
+<div class="head"><h1 tabindex="-1">Floor by floor</h1><p class="sub">Choose a floor, open its plan, or tap a room to go to it in the 3D model.</p></div>
+<div class="pick" id="fp" role="group" aria-label="Floor"></div>
+<div class="fl"><button class="pic" id="fi"></button><div aria-live="polite"><h2 id="ft"></h2><p class="sub" id="fd"></p><div class="rooms" id="fr"></div><p class="fine" id="fn">Largest shared spaces on this floor. Areas are measured from the 3D model.</p></div></div>
+</div></main>
+
+<style>#v-model iframe{display:block;width:100%;height:calc(100vh - 60px);height:calc(100dvh - 60px);border:0;background:#ecdcd1}</style>
+<main id="v-model" hidden><h1 tabindex="-1" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">3D model</h1><div id="mf"></div></main>
+
+<style>
+.form{background:var(--rose);padding-block:38px 44px}
+.form ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px;margin-top:22px}
+.form img{width:100%;margin-bottom:8px}.form p{font-size:15px;line-height:1.4;margin-top:3px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px;padding-block:8px 44px}
+.vals img{height:110px;width:auto;max-width:100%;object-fit:contain;object-position:left;margin-bottom:12px}.vals h3{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:5px}.vals p{color:var(--soft)}
+.site{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:22px 48px}
+.site img{border-radius:6px 6px 0 0}
+.sus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 32px;padding-block:24px 60px}
+.sus p{color:var(--soft);font-size:15px;line-height:1.4;margin-top:3px}
+@media(max-width:800px){.form ol,.site,.sus,.vals{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.site{gap:14px}.site .pic i{display:none}.site .pic span{font-size:14px;padding:9px 10px;line-height:1.25}}
+</style>
+<main id="v-concept" hidden>
+<div class="w"><div class="head"><h1 tabindex="-1">Community makers</h1><p class="sub">People & Places calls itself a community maker. Its headquarters is shaped like a small community, gathered around four gardens.</p></div>
+<div class="vals">
+<div><img src="a/v1.webp" width="800" height="333" alt=""><h3>The values</h3><p>Authenticity, youth and sustainability: what the company says drives it.</p></div>
+<div><img src="a/v2.webp" width="800" height="336" alt=""><h3>Drawn from them</h3><p>People gather in a circle, layers shift, and vertical lines set a rhythm.</p></div>
+<div><img src="a/v3.webp" width="800" height="339" alt=""><h3>As architecture</h3><p>Round courtyards, floors that turn, and tapered panels with timber fins.</p></div>
+<div><img src="a/v4.webp" width="800" height="448" alt=""><h3>As a building</h3><p>A headquarters shaped like a small community around four gardens.</p></div></div></div>
+<style>
+.pp{background:var(--ink);color:#f8eee6;padding-block:44px 50px}.pp .sub{color:#dcc5b8}
+.net{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26%;margin-top:28px}
+.net>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.net path{fill:none;stroke:#dcc5b8;stroke-width:1.5;opacity:.45}.net path.on{stroke:#f0a585;stroke-width:4;opacity:1}.net.act path:not(.on){opacity:.1}
+.net div{display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.net button{min-height:58px;padding:8px 14px;border-radius:6px;font-weight:700;line-height:1.2;background:#4a2f28;color:#fff}
+.net div:last-of-type button{background:#e6dcc9;color:var(--ink)}
+.net button[aria-pressed=true],.net button.on{background:#f0a585!important;color:var(--ink)!important}
+#nt{min-height:52px;margin-top:20px;font-size:17px;max-width:70ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;padding-block:48px 44px}
+.two>div{display:flex;flex-direction:column}.two svg{width:100%;margin-block:20px 14px}.two .sub{margin-top:8px}
+#pl polygon{stroke:#fcf9f4;stroke-width:.35;transition:opacity .2s}#pl .a{fill:#a9ac7e}#pl .c{fill:#d5835f}#pl .s{fill:#7a5c50}#pl .n{fill:#e4d5ca}#pl .g{fill:#5f6a3c}
+#pl.f polygon:not(.hi){opacity:.18}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.key button,.key span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:6px;background:var(--pale);font-weight:700;font-size:15px}.key span{background:none;padding-left:0}
+.key i{width:15px;height:15px;border-radius:3px}.key [aria-pressed=true]{background:var(--ink);color:#fff}
+.fl0{fill:#eedfd5;stroke:#22110c;stroke-width:1.2}.ct{fill:#a9ac7e}.br{stroke:#22110c;stroke-width:3;fill:none}.gr{stroke:#22110c;stroke-width:2}.p{fill:#973c1a}.p.w{fill:#22110c}.two text{font:700 13px 'Red Hat Text',sans-serif;fill:#22110c}
+.why{background:var(--pale);padding-block:44px 48px}.why ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:28px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:12px;align-items:center}.pr figure{background:var(--paper);border-radius:6px}.pr figure svg{width:100%;display:block}
+.ar path{fill:none;stroke:var(--wood);stroke-width:3}.tx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:58px;margin-top:12px}.tx p{color:var(--soft);font-size:15px;line-height:1.4;margin-top:4px}
+.why .o{fill:none;stroke:#22110c;stroke-width:2}.why .d{fill:#d5835f}.why .k{fill:#7a5c50}.why .g{fill:#8b9160}.why .sh2{fill:#a9ac7e}.why .gd{fill:#5f6a3c}.why .l{fill:none;stroke:#22110c;stroke-width:2.5}.why .t{stroke:#5f6a3c;stroke-width:5}.why .s{fill:none;stroke:#973c1a;stroke-width:6}
+@media(max-width:800px){.net{gap:0 18%}.net button{font-size:14px;padding:8px 10px}.two,.why ol{grid-template-columns:minmax(0,1fr)}.tx{gap:46px}}
+</style>
+<section class="pp"><div class="w"><h2>People and the spaces they share</h2><p class="sub">Tap a group or a space to follow its connections. The spaces that link the most groups became the centre of the building.</p>
+<div class="net" id="net"><svg aria-hidden="true"></svg><div id="nl"></div><div id="nr"></div></div><p id="nt" aria-live="polite"></p></div></section>
+<div class="w two"><div><h2>The ground floor, by who uses it</h2><p class="sub">Shared rooms follow the entrance curve and the east side. Client rooms gather around the middle courtyards, and service rooms stay on the west edge.</p><svg id="pl" viewBox="-5.2 -16.0 176.7 129.1" role="img" aria-label="Ground floor plan coloured by who uses each room"><polygon class="a" points="44.7,25.2 44.8,24.9 45.0,24.8 55.7,22.7 56.4,26.3 56.8,26.2 57.2,26.5 57.2,26.8 59.0,28.0 67.1,32.5 76.1,35.7 85.4,37.4 85.4,42.1 85.5,42.2 94.0,42.2 94.0,42.8 94.6,42.8 94.6,37.6 97.7,37.4 101.9,36.7 101.9,44.8 102.1,44.8 109.1,44.8 109.1,34.9 112.7,33.8 121.2,29.8 126.4,26.3 127.3,22.6 133.9,24.2 134.1,24.3 134.2,24.5 134.0,25.3 136.0,25.7 136.1,25.0 136.3,24.8 136.6,24.8 137.0,24.9 136.6,24.8 135.2,30.8 136.8,31.2 136.2,32.4 135.6,33.2 134.2,34.8 132.9,35.8 130.1,37.7 126.7,39.8 123.4,41.6 120.4,43.0 116.9,44.5 113.4,45.7 109.6,46.8 106.2,47.6 102.3,48.4 98.9,48.8 94.9,49.1 91.2,49.2 87.5,49.1 84.1,48.8 80.4,48.3 76.8,47.6 73.1,46.8 69.6,45.7 67.9,45.1 67.8,45.0 67.7,44.8 71.0,44.8 71.1,44.7 71.1,37.7 71.0,37.6 65.0,37.6 64.9,37.7 64.9,42.1 64.8,42.1 64.8,42.7 64.9,42.7 64.9,44.0 62.6,43.0 59.3,41.4 56.0,39.7 52.9,37.7 49.6,35.5 48.8,34.8 48.0,34.0 47.4,33.1 46.8,32.2 46.2,31.2 45.8,30.2 45.4,28.7"/><polygon class="a" points="115.9,67.4 121.8,42.4 123.7,41.4 126.7,39.8 129.9,37.9 133.4,35.5 134.6,34.3 146.3,37.1 146.4,37.4 146.3,37.7 145.0,38.2 143.7,38.7 142.8,39.3 141.9,40.0 140.5,41.3 139.5,42.6 138.6,44.4 138.2,45.4 138.0,46.4 137.8,48.4 137.8,49.5 137.9,50.5 138.2,51.9 138.7,53.2 139.5,54.6 140.3,55.8 141.4,56.9 142.5,57.8 143.7,58.5 145.2,59.2 146.5,59.6 147.9,59.8 149.5,59.8 150.9,59.7 152.0,59.4 153.3,59.0 154.8,58.2 156.1,57.3 156.4,57.2 156.6,57.3 156.4,58.0 155.9,57.9 155.8,58.5 156.3,58.6 152.2,76.2 116.2,67.8 116.0,67.6"/><polygon class="a" points="127.3,22.6 131.0,6.4 131.4,6.5 131.4,5.9 131.2,5.8 136.0,-15.0 142.7,-12.8 142.7,-12.5 143.3,-12.3 143.3,-12.6 149.7,-10.5 149.6,-10.1 150.2,-10.0 150.3,-10.3 157.0,-8.0 147.7,32.0 145.9,31.6 146.9,27.3 146.8,27.2 137.0,24.9 136.6,24.8 136.3,24.8 136.1,25.1 137.1,20.9 142.6,22.2 143.4,18.7 137.0,17.2 136.2,20.7 136.5,20.8 136.4,21.0 136.1,21.0 135.1,20.8 134.2,24.6 134.1,24.3 133.9,24.2"/><polygon class="c" points="23.4,19.8 41.1,14.5 41.7,14.4 41.9,14.4 45.5,13.7 45.7,13.6 53.5,12.0 55.7,22.7 45.0,24.8 44.7,25.0 44.7,25.3 45.5,29.2 45.8,30.2 46.2,31.2 46.7,32.2 47.4,33.1 48.1,34.0 48.8,34.8 50.5,36.1 43.4,45.4 43.2,45.5 43.2,45.2 43.1,45.1 42.8,45.1 42.8,44.7 29.0,44.7 28.8,44.8 28.8,44.7 28.6,44.7 27.3,38.4 27.5,38.4 27.4,37.8 27.2,37.8 24.4,24.7 24.7,24.6 24.6,24.0 24.3,24.1"/><polygon class="c" points="8.4,64.3 8.6,64.3 8.6,63.3 39.2,63.3 39.3,63.6 39.9,63.5 39.8,63.3 40.2,63.3 40.2,93.5 40.1,93.8 39.8,93.9 8.8,93.9 8.5,93.8 8.4,93.5"/><polygon class="c" points="72.1,85.8 79.6,85.8 79.6,85.9 80.2,85.9 80.2,85.8 84.0,85.8 84.1,85.7 84.1,79.2 84.4,79.2 84.4,78.8 90.5,78.8 90.6,78.7 90.6,74.3 114.6,74.3 114.9,74.4 115.0,74.6 110.6,93.8 110.4,94.1 109.3,94.1 109.3,93.7 109.2,93.6 72.1,93.6"/><polygon class="a" points="108.8,100.2 109.3,98.1 109.3,95.9 109.7,94.1 110.3,94.1 110.6,93.8 114.1,78.8 125.2,81.4 125.1,82.0 128.5,83.1 128.8,82.3 135.7,83.9 135.9,84.0 136.0,84.3 134.1,92.3 133.9,92.3 130.4,107.7 123.8,105.5 123.9,105.2 123.3,105.0 123.2,105.3 109.5,100.7 109.5,100.4"/><polygon class="a" points="114.1,78.8 115.0,74.7 115.0,74.5 114.8,74.3 114.3,74.3 115.9,67.4 116.0,67.7 116.2,67.8 152.2,76.2 149.4,88.1 148.9,87.9 148.9,87.7 146.9,87.2 138.6,84.5 138.6,84.5 136.7,92.3 137.0,92.9 134.1,92.3 136.0,84.3 135.9,84.0 135.7,83.9 128.8,82.3 130.6,76.9 127.2,75.7 127.1,76.1 126.9,75.9 126.9,75.7 127.2,74.6 122.8,73.2 122.2,75.1 126.7,76.6 126.9,76.6 125.2,81.4"/><polygon class="a" points="150.7,19.9 152.0,13.9 157.1,-7.8 157.5,-7.7 157.5,-7.6 157.6,-7.6 157.6,-7.7 158.9,-7.2 158.9,-7.2 159.0,-7.1 159.0,-7.2 160.3,-6.8 160.3,-6.7 160.4,-6.7 160.4,-6.7 161.8,-6.3 161.8,-6.2 161.8,-6.2 161.9,-6.3 163.2,-5.8 163.2,-5.7 163.2,-5.7 163.3,-5.8 163.6,-5.7 163.5,-5.5 164.1,-5.4 164.1,-5.5 164.6,-5.3 164.6,-5.2 164.7,-5.2 164.7,-5.3 166.0,-4.9 166.0,-4.8 166.1,-4.8 166.1,-4.8 167.5,-4.4 167.4,-4.3 167.5,-4.3 167.6,-4.4 168.9,-3.9 168.9,-3.8 168.9,-3.8 169.0,-3.9 170.3,-3.4 170.3,-3.3 170.4,-3.3 170.4,-3.4 170.5,-3.4 164.4,23.2 164.4,23.1 161.2,22.4 161.2,22.5 160.2,22.2 160.2,22.2"/><polygon class="c" points="42.1,93.1 42.4,71.7 42.5,71.4 42.8,71.3 44.5,71.3 44.8,71.5 44.9,71.6 44.5,71.6 44.5,74.8 50.3,74.8 50.3,71.6 50.0,71.6 50.2,71.3 65.0,71.3 65.2,71.3 65.2,71.5 65.4,71.5 65.4,71.7 65.4,85.6 54.4,85.7 50.9,85.6 50.9,85.5 50.4,85.5 50.4,86.0 50.9,86.0 50.9,94.1 42.9,94.1 42.9,93.5 42.8,93.2 42.6,93.1"/><polygon class="s" points="2.5,109.4 2.5,93.1 8.4,93.1 8.4,93.7 8.6,93.8 8.8,93.9 39.8,93.9 40.0,93.8 40.1,93.7 40.2,93.1 42.5,93.1 42.8,93.2 42.9,93.4 42.7,109.3 41.6,109.6 35.9,109.6 35.9,107.2 36.3,107.2 36.4,106.6 35.9,106.5 35.9,100.5 35.8,100.4 10.0,100.4 9.9,100.5 9.9,109.5"/><polygon class="c" points="53.6,46.8 53.6,38.2 56.1,39.7 59.3,41.4 62.6,43.0 64.9,44.0 64.9,44.7 65.0,44.8 67.7,44.8 67.8,45.0 68.0,45.1 69.6,45.7 73.1,46.8 77.1,47.7 80.4,48.3 83.8,48.8 87.8,49.1 91.5,49.2 95.5,49.1 98.9,48.8 102.3,48.4 106.0,47.7 109.9,46.8 113.4,45.7 117.2,44.3 120.4,43.0 121.8,42.4 119.3,53.1 108.8,53.1 107.9,52.2 107.1,51.7 105.3,50.7 103.4,50.1 101.4,49.9 99.9,50.0 98.4,50.3 97.3,50.8 97.1,50.7 95.5,51.7 95.0,51.0 94.5,51.3 95.1,52.0 93.9,53.1 64.3,53.1 63.6,51.4 63.0,50.5 62.4,49.8 61.7,49.0 61.0,48.4 59.3,47.4 59.7,46.6 59.1,46.4 58.8,47.2 57.6,46.8 56.3,46.7 55.0,46.7"/><polygon class="c" points="86.6,71.6 86.6,53.1 93.9,53.1 93.1,54.1 92.4,55.1 91.8,56.3 91.4,57.5 91.1,59.0 91.1,60.2 91.2,61.7 91.5,63.1 90.6,63.4 90.8,64.0 91.6,63.7 92.3,65.1 93.1,66.4 94.1,67.5 95.2,68.5 96.5,69.3 97.9,69.9 99.4,70.3 101.0,70.5 101.0,71.4 101.6,71.4 101.6,70.5 103.4,70.3 104.4,70.1 105.5,69.7 105.6,69.7 107.1,68.8 108.5,67.7 109.5,66.6 110.3,65.3 111.1,63.7 111.9,64.0 112.1,63.4 111.3,63.1 111.6,61.7 111.7,60.2 111.6,59.0 111.3,57.5 110.9,56.3 110.3,55.1 109.6,54.1 108.8,53.1 119.3,53.1 114.3,74.3 90.6,74.3 90.6,71.7 90.5,71.6"/><polygon class="c" points="42.4,71.7 42.5,63.3 42.7,63.3 42.8,56.7 43.1,56.5 43.1,52.3 46.8,52.3 47.2,52.5 46.8,53.7 46.7,54.8 46.7,56.5 46.9,57.8 47.1,58.7 47.7,59.9 48.3,60.8 48.9,61.7 49.7,62.4 50.4,63.0 51.4,63.6 52.2,64.0 53.2,64.3 54.3,64.5 55.4,64.6 56.5,64.6 57.8,64.4 58.9,64.0 59.9,63.6 61.0,62.9 62.1,61.8 63.1,60.6 63.8,59.4 64.6,59.7 64.9,59.1 64.1,58.8 64.5,57.2 64.6,56.1 64.6,55.1 64.7,55.0 64.3,53.1 70.4,53.1 70.4,64.3 68.9,63.2 66.2,66.7 70.4,70.0 70.4,71.7 70.2,72.0 70.0,72.1 65.4,72.1 65.4,71.5 65.8,71.5 65.8,70.9 65.2,70.9 65.2,71.3 65.0,71.3 50.3,71.3 50.1,71.4 50.0,71.6 44.9,71.6 44.8,71.4 44.5,71.3 42.8,71.3 42.5,71.4"/><polygon class="a" points="70.0,72.1 70.2,72.0 70.4,71.8 70.4,70.0 73.6,72.6 76.4,69.1 70.4,64.3 70.4,53.1 86.6,53.1 86.6,71.6 80.0,71.6 80.0,72.1 79.6,71.9 74.5,71.9 74.5,74.7 74.4,75.0 74.2,75.1 72.0,75.1 71.8,75.0 71.6,74.7 71.6,72.1"/><polygon class="s" points="-4.2,64.6 2.4,64.6 2.6,64.3 8.4,64.3 8.4,78.9 2.5,78.9 2.5,78.5 2.4,78.4 -4.2,78.4"/><polygon class="a" points="137.8,48.6 137.9,46.7 138.3,45.1 139.0,43.6 139.8,42.2 140.9,40.9 141.7,40.1 142.5,39.5 143.5,38.9 144.4,38.4 146.3,37.7 146.4,37.5 146.4,37.3 146.2,37.1 146.0,37.0 148.1,36.6 150.2,36.7 151.3,36.8 152.4,37.1 154.4,37.9 156.2,39.0 157.1,39.7 157.9,40.6 158.6,41.4 159.8,43.8 158.3,50.0 158.1,50.0 157.9,47.8 157.7,46.2 157.2,45.0 156.5,43.6 155.7,42.7 155.7,42.5 154.4,41.4 153.0,40.6 151.6,40.0 150.3,39.7 148.8,39.6 147.2,39.8 145.8,40.2 145.5,39.4 144.9,39.6 145.3,40.4 144.0,41.2 142.8,42.1 141.8,43.3 140.9,44.6 140.4,46.0 140.2,46.9 140.0,47.9 139.9,48.0 140.1,49.8 140.3,50.8 140.6,51.8 139.7,52.1 140.0,52.7 140.8,52.3 141.6,53.8 142.8,55.2 144.2,56.2 145.6,57.0 147.2,57.5 148.1,57.6 149.2,57.6 151.0,57.4 152.6,56.9 154.2,56.0 155.4,55.0 156.5,53.6 157.7,51.4 158.0,51.5 156.6,57.3 156.4,57.2 156.2,57.3 155.0,58.1 153.5,58.9 152.2,59.4 151.2,59.6 150.1,59.8 148.4,59.8 147.3,59.7 146.3,59.5 145.2,59.2 144.2,58.8 143.2,58.2 141.9,57.3 141.1,56.6 140.0,55.3 139.4,54.4 138.9,53.4 138.4,52.4 138.1,51.4 137.8,49.7"/><polygon class="c" points="21.6,11.2 22.3,11.1 22.1,10.4 28.8,8.4 28.8,8.8 29.4,8.6 29.3,8.2 35.0,6.6 36.8,15.6 23.4,19.6"/><polygon class="a" points="25.9,44.8 28.2,44.8 28.3,45.4 28.8,45.3 35.7,45.3 35.7,56.4 25.9,56.4"/><polygon class="s" points="10.1,109.5 10.1,100.6 22.3,100.6 22.3,103.5 22.0,103.4 21.9,104.0 22.3,104.1 22.3,109.5"/><polygon class="c" points="51.1,85.8 54.4,85.8 64.9,85.8 64.9,93.6 51.1,93.6"/><polygon class="n" points="43.1,52.3 43.2,45.5 43.5,45.3 50.5,36.1 53.6,38.2 53.6,46.8 52.2,47.3 50.5,48.2 50.4,48.2 49.6,48.9 48.7,49.9 48.0,50.8 47.4,51.9 46.6,51.6 46.4,52.1 46.8,52.3"/><polygon class="n" points="42.7,109.3 42.9,94.1 50.9,94.1 50.9,106.8"/><polygon class="s" points="-4.2,86.6 2.3,86.6 2.3,100.4 -4.2,100.4"/><polygon class="c" points="65.4,85.6 65.4,72.1 71.6,72.1 71.6,74.8 71.9,75.1 72.4,75.1 72.4,78.6 72.0,78.6 71.9,78.7 71.9,85.4 71.7,85.6"/><polygon class="s" points="136.9,92.3 138.7,84.7 149.4,88.2 147.6,95.9"/><polygon class="s" points="2.5,93.1 2.5,78.9 8.4,78.9 8.4,93.1"/><polygon class="s" points="147.5,33.5 148.8,27.9 162.4,32.4 161.1,38.0"/><polygon class="c" points="51.1,106.8 51.1,93.8 52.7,93.8 57.9,93.8 57.9,104.8"/><polygon class="n" points="43.8,4.0 51.4,1.7 52.8,8.4 52.6,8.4 52.7,9.0 52.9,8.9 53.5,12.0 45.7,13.6 45.4,13.7 45.3,13.3 45.6,13.2 45.7,13.1"/><polygon class="a" points="35.9,45.3 43.0,45.3 42.9,56.4 35.9,56.4"/><polygon class="n" points="134.6,34.3 135.6,33.2 136.2,32.4 136.8,31.2 145.4,33.2 145.5,33.2 145.9,31.6 147.7,32.0 147.3,33.6 147.4,33.7 161.0,38.2 160.4,40.9 158.1,40.4 158.2,40.7 157.9,40.6 156.6,39.3 155.2,38.3 153.8,37.6 152.2,37.0 150.7,36.7 149.0,36.6 147.5,36.7 146.0,37.0"/><polygon class="c" points="58.1,104.7 58.1,93.8 59.7,93.8 64.9,93.8 64.9,99.5 64.8,99.5 64.8,100.2 64.9,100.2 64.9,102.7"/><polygon class="n" points="40.2,63.3 42.5,63.3 42.1,93.1 40.2,93.1"/><polygon class="c" points="137.0,109.7 138.9,101.5 145.8,103.8 143.9,112.0 143.7,111.9 143.6,112.1 137.3,110.0 137.3,109.7"/><polygon class="c" points="102.1,36.6 105.4,36.0 108.9,35.0 108.9,42.1 108.4,42.1 108.4,42.7 108.9,42.7 108.9,44.6 105.1,44.7 102.1,44.6"/><polygon class="s" points="22.5,109.5 22.5,104.1 22.6,103.5 22.5,103.5 22.5,100.6 28.9,100.6 28.9,109.5"/><polygon class="s" points="-4.2,100.6 2.3,100.6 2.3,109.4 -4.2,109.4"/><polygon class="c" points="138.9,101.3 139.4,99.2 139.9,99.4 140.1,98.8 139.6,98.7 140.7,93.7 147.6,96.0 145.8,103.7"/><polygon class="c" points="155.8,28.9 157.3,22.3 164.2,24.6 162.4,32.2 156.0,30.1 156.2,29.0"/><polygon class="c" points="72.1,100.7 72.1,93.8 73.3,93.8 79.9,93.8 79.9,100.3 79.6,100.3 79.6,100.7"/><polygon class="c" points="94.1,93.8 95.3,93.8 101.9,93.8 101.9,100.7 94.4,100.7 94.4,100.0 94.1,100.0"/><polygon class="c" points="65.1,102.7 65.1,100.2 65.4,100.2 65.4,99.5 65.1,99.5 65.1,93.8 66.7,93.8 71.9,93.8 71.9,100.7"/><polygon class="s" points="148.9,27.7 150.6,20.1 157.1,22.2 155.4,29.9"/><polygon class="c" points="72.1,85.6 72.1,78.8 79.9,78.8 79.9,85.3 79.6,85.3 79.6,85.6"/><polygon class="c" points="65.1,86.7 65.5,86.7 65.5,85.8 71.9,85.8 71.9,93.6 65.1,93.6"/><polygon class="s" points="-4.2,78.6 2.3,78.6 2.3,86.4 -4.2,86.4 -4.2,85.2 -3.7,85.2 -3.6,84.6 -4.2,84.5"/><polygon class="s" points="-4.2,56.6 2.3,56.6 2.3,64.4 -1.7,64.4 -1.5,63.4 -2.1,63.3 -2.3,64.4 -4.2,64.4"/><polygon class="c" points="102.1,100.7 102.1,93.8 103.0,93.8 109.1,93.8 109.1,98.0 108.5,100.7"/><polygon class="c" points="80.1,93.8 81.0,93.8 86.9,93.8 86.9,100.7 80.2,100.7 80.2,100.3 80.1,100.3"/><polygon class="c" points="87.1,100.7 87.1,93.8 88.0,93.8 93.9,93.8 93.9,100.0 93.8,100.0 93.8,100.7"/><polygon class="c" points="35.1,6.5 36.2,6.2 36.3,6.5 36.9,6.4 36.8,6.0 43.6,4.0 44.7,9.1 36.2,11.7"/><polygon class="s" points="65.1,44.6 65.1,42.7 65.4,42.7 65.4,42.1 65.1,42.1 65.1,37.8 70.9,37.8 70.9,44.6"/><polygon class="s" points="-4.2,45.0 1.3,45.0 1.2,45.2 2.3,45.4 2.3,50.9 -4.2,50.9"/><polygon class="c" points="85.6,42.0 85.6,37.4 86.8,37.5 86.9,37.8 87.9,37.8 88.0,37.7 88.7,37.7 88.8,37.6 91.1,37.7 91.3,37.9 92.3,37.9 92.4,37.8 93.1,37.8 93.2,37.7 94.4,37.6 94.4,42.0"/><polygon class="s" points="-4.2,51.1 2.3,51.1 2.3,56.4 -4.2,56.4"/><polygon class="s" points="36.2,11.8 44.7,9.3 45.5,13.0 37.0,15.6"/><polygon class="s" points="29.1,105.4 29.1,100.6 35.7,100.6 35.7,105.4"/><polygon class="n" points="14.9,48.6 19.2,48.6 19.2,55.4 14.9,55.4"/><polygon class="n" points="10.4,48.6 14.7,48.6 14.7,55.4 10.4,55.4"/><polygon class="s" points="29.1,109.5 29.1,105.6 35.7,105.6 35.7,109.6"/><polygon class="n" points="19.4,48.6 23.2,48.6 23.2,55.4 19.4,55.4"/><polygon class="s" points="80.1,78.8 83.8,78.8 83.9,79.5 83.9,85.6 80.2,85.6 80.2,85.3 80.1,85.3"/><polygon class="n" points="83.6,78.6 83.6,71.8 86.9,71.8 86.9,78.6 84.3,78.6 84.3,78.6"/><polygon class="n" points="80.1,78.6 80.1,71.8 83.4,71.8 83.4,78.6"/><polygon class="n" points="87.1,78.6 87.1,71.8 90.4,71.8 90.4,78.6"/><polygon class="n" points="141.7,32.2 143.0,26.5 146.7,27.4 145.4,33.1"/><polygon class="n" points="137.8,31.3 139.1,25.6 142.8,26.5 141.5,32.2"/><polygon class="n" points="135.4,30.7 136.7,25.0 138.9,25.6 137.6,31.2"/><polygon class="n" points="10.2,45.5 10.2,44.8 15.2,44.8 15.1,45.2 15.7,45.3 15.8,44.8 25.7,44.8 25.7,45.5"/><circle class="g" cx="23.80000000000001" cy="78.7" r="10.3"/><circle class="g" cx="55.60000000000002" cy="55.599999999999994" r="9"/><circle class="g" cx="101.39999999999998" cy="60.2" r="10.3"/><circle class="g" cx="149" cy="48.599999999999994" r="9"/></svg><div class="key" id="pk"><button data-g="a"><i style="background:#a9ac7e"></i>Everyone</button><button data-g="c"><i style="background:#d5835f"></i>Clients</button><button data-g="s"><i style="background:#7a5c50"></i>Staff and service</button><span><i style="background:#5f6a3c;border-radius:50%"></i>Courtyard</span></div></div>
+<div><h2>The courtyards, floor to floor</h2><p class="sub">Two courtyards run past all five floors, so people at the top still look down on the same gardens as the visitors below.</p><svg viewBox="0 0 400 262" role="img" aria-label="Section diagram: four courtyards joining the floors"><rect class="fl0" x="108" y="20" width="76" height="38"/><rect class="fl0" x="272" y="20" width="111" height="38"/><path class="br" d="M184 54H272"/><rect class="fl0" x="108" y="64" width="76" height="38"/><rect class="fl0" x="272" y="64" width="111" height="38"/><path class="br" d="M184 98H272"/><rect class="fl0" x="95" y="108" width="287" height="38"/><rect class="fl0" x="40" y="152" width="346" height="38"/><rect class="fl0" x="40" y="196" width="342" height="38"/><rect class="ct" x="59" y="144" width="40" height="90"/><g class="p" transform="translate(49 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(107 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(49 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(107 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(73 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(84 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><rect class="ct" x="124" y="8" width="40" height="226"/><g class="p" transform="translate(114 57)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(172 57)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(114 101)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(172 101)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(114 145)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(172 145)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(114 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(172 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(114 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(172 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(138 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(149 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><rect class="ct" x="218" y="100" width="40" height="134"/><g class="p" transform="translate(208 145)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(266 145)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(208 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(266 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(208 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(266 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(232 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(243 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><rect class="ct" x="315" y="8" width="40" height="226"/><g class="p" transform="translate(305 57)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(363 57)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(305 101)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(363 101)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(305 145)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(363 145)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(305 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(363 189)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(305 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p" transform="translate(363 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(329 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><g class="p w" transform="translate(340 233)"><circle cy="-14" r="2.6"/><path d="M-3 0V-6q0-4 3-4t3 4V0z"/></g><text x="4" y="44">4F</text><text x="4" y="88">3F</text><text x="4" y="132">2F</text><text x="4" y="176">1F</text><text x="4" y="220">GF</text><path class="gr" d="M0 238H400"/></svg><div class="key"><span><i style="background:#a9ac7e"></i>Courtyard, open to the sky</span><span>Diagram, not to scale</span></div></div></div>
+<section class="why"><div class="w"><h2>How people shaped the design</h2><p class="sub">Each starting point about people, and what it became in the building.</p><ol><li><div class="pr"><figure><svg viewBox="0 0 120 90" aria-hidden="true"><circle class="o" cx="60" cy="45" r="30"/><circle class="d" cx="90.0" cy="45.0" r="5"/><circle class="d" cx="75.0" cy="71.1" r="5"/><circle class="d" cx="45.0" cy="71.1" r="5"/><circle class="d" cx="30.0" cy="45.0" r="5"/><circle class="d" cx="45.0" cy="18.9" r="5"/><circle class="d" cx="75.0" cy="18.9" r="5"/></svg></figure><svg class="ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10h24m-7-7 7 7-7 7"/></svg><figure><svg viewBox="0 0 120 90" aria-hidden="true"><path class="o" d="M8 14H112V76H8z"/><circle class="g" cx="28" cy="52" r="10"/><circle class="g" cx="50" cy="38" r="9"/><circle class="g" cx="74" cy="42" r="10"/><circle class="g" cx="97" cy="34" r="9"/></svg></figure></div><div class="tx"><div><h3>People gather in a circle</h3><p>No one sits at the head, and everyone can see each other.</p></div><div><h3>Four round courtyards</h3><p>Each one is a shared centre that any team can walk around.</p></div></div></li><li><div class="pr"><figure><svg viewBox="0 0 120 90" aria-hidden="true"><circle class="d" cx="22" cy="45" r="13"/><circle class="k" cx="98" cy="45" r="13"/><path class="l" d="M37 45H54M83 45H66"/><path class="l" d="m49 40 5 5-5 5M71 40l-5 5 5 5"/></svg></figure><svg class="ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10h24m-7-7 7 7-7 7"/></svg><figure><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="k" x="8" y="18" width="16" height="54"/><rect class="d" x="27" y="18" width="46" height="54"/><rect class="sh2" x="76" y="18" width="36" height="54"/><circle class="gd" cx="50" cy="45" r="13"/><circle class="gd" cx="94" cy="45" r="11"/></svg></figure></div><div class="tx"><div><h3>Guests and teams come from two sides</h3><p>Each needs its own rooms, and a place to meet.</p></div><div><h3>Zones that meet at gardens</h3><p>Service rooms keep to the west edge. Client rooms and shared rooms meet around the courtyards.</p></div></div></li><li><div class="pr"><figure><svg viewBox="0 0 120 90" aria-hidden="true"><path class="o" d="M20 60h80v14H20zM20 42h80v14H20zM20 24h80v14H20z"/></svg></figure><svg class="ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10h24m-7-7 7 7-7 7"/></svg><figure><svg viewBox="0 0 120 90" aria-hidden="true"><path class="o" d="M12 60h84v14H12z"/><path class="o" d="m22 42 82-6 1 14-82 6z"/><path class="o" d="m34 24 62-14 3 14-62 14z"/><path class="t" d="M12 59h10M97 59h9"/></svg></figure></div><div class="tx"><div><h3>Every team wants light and a view</h3><p>Floors stacked straight up would all share the same one.</p></div><div><h3>Floors that turn</h3><p>Each floor shifts, which opens views and leaves terraces to use.</p></div></div></li><li><div class="pr"><figure><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="o" x="14" y="16" width="38" height="16"/><rect class="o" x="68" y="58" width="38" height="16"/><path class="l" d="M40 38 80 53"/><path class="l" d="m73 47 7 6-9 1"/></svg></figure><svg class="ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10h24m-7-7 7 7-7 7"/></svg><figure><svg viewBox="0 0 120 90" aria-hidden="true"><path class="o" d="M10 20H110M10 74H110"/><path class="s" d="M44 74C92 70 92 52 60 48S34 28 76 20"/></svg></figure></div><div class="tx"><div><h3>Ideas move when people cross paths</h3><p>Closed stairs and corridors keep teams apart.</p></div><div><h3>A stair you can see</h3><p>The spiral stair rises in the open, and a bridge joins the two upper wings.</p></div></div></li></ol></div></section>
+<section class="form"><div class="w"><h2>How the form was made</h2><ol id="form"></ol></div></section>
+<div class="w"><div class="head"><h2>How the building answers the site</h2></div></div><div class="w site" id="an" style="padding-top:0"></div>
+<div class="w"><div class="head"><h2>Sustainability and materials</h2></div><div id="sd"></div><div class="sus" id="sus"></div></div>
+</main>
+
+<style>
+.dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-bottom:56px;align-items:start}
+#db{position:sticky;top:60px;z-index:3;background:var(--paper)}#db .pick{padding-block:10px}
+#dr section{scroll-margin-top:136px}#dr h2{padding-block:18px 16px}
+.dr .wide{grid-column:1/-1}.dr img{background:#fcf9f4;max-height:560px;object-fit:contain}
+@media(max-width:800px){.dr{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<main id="v-drawings" hidden><div class="w"><div class="head"><h1 tabindex="-1">Drawings</h1><p class="sub">Plans, sections and elevations. Open one, then pinch or scroll to zoom in.</p></div>
+</div><div id="db"><div class="w"><div class="pick" id="dp" role="group" aria-label="Go to"></div></div></div><div class="w" id="dr"></div></main>
+
+<style>
+.sh{display:grid;gap:34px;padding-block:18px 56px}
+.sh button{font-weight:500;font-size:17px}
+.sh img{width:100%;border-radius:6px;margin-bottom:10px;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:800px){.sh{gap:22px;padding-block:14px 36px}.sh button{font-size:16px}}
+</style>
+<main id="v-shots" hidden><div class="w"><div class="head"><h1 tabindex="-1">Shots</h1><p class="sub">Open a shot to see it full screen.</p></div><h2>Outside</h2><div class="sh" id="so"></div><h2>Inside</h2><div class="sh" id="si"></div></div></main>
+
+<main id="v-panels" hidden><div class="w"><div class="head"><h1 tabindex="-1">Presentation panels</h1><p class="sub">Two sheets of 480 × 90 cm. Open one, then pinch or scroll to zoom in.</p><p style="margin-top:18px"><a class="btn" id="pdf" href="People_and_Places_panels.pdf" download hidden>Download the panels (PDF)</a></p></div><div class="dr" id="pn"></div></div></main>
+
+<style>
+.yr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 36px;padding-block:22px 50px}
+.yr b{display:block;font:italic 800 38px/1 'Red Hat Display',Avenir,sans-serif;color:var(--wood);margin-bottom:12px}
+.yr dt{font-weight:700;font-size:15px}.yr dd{margin-bottom:11px;line-height:1.4}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;padding-block:8px 48px}
+.three h3{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:5px}.three p{color:var(--soft)}
+.dest{padding-block:44px 48px}.dest.sea{background:#c3d3e2}.dest.hill{background:var(--rose)}
+.dest .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end}
+.dest h2{font-size:clamp(38px,6vw,68px);font-weight:800}.dest .hd p{font-size:17px}
+.dest ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}.dest.hill ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dest li{background:var(--paper);border-radius:6px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.dest li:last-child:nth-child(3n+2){grid-column:span 2}
+.dest li h3{font-size:21px;margin-bottom:6px}.dest .ft{font-weight:700;margin-top:10px;font-size:15px}
+.dest li a,.src a{display:inline-flex;align-items:center;min-height:44px;color:var(--wood);font-weight:700;margin-top:auto;text-underline-offset:3px}
+.ppl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 28px;padding-block:20px 44px}.ppl p{color:var(--soft);font-size:15px}
+@media(max-width:800px){.yr,.three,.dest .hd,.dest ul,.dest.hill ul{grid-template-columns:minmax(0,1fr)}.dest li:last-child:nth-child(3n+2){grid-column:auto}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}.yr{gap:20px}.yr dl{display:grid;grid-template-columns:96px minmax(0,1fr)}.three{gap:18px}}
+</style>
+<main id="v-company" hidden><div class="w"><div class="head"><h1 tabindex="-1">The company</h1><p class="sub">People &amp; Places is an Egyptian developer that calls itself a community maker. It has launched two destinations: one on the Mediterranean and one west of Cairo.</p></div>
+<div class="three"><div><h3>Authenticity</h3><p>Designs with meaning, matched to the person who will live there.</p></div><div><h3>Youth inspired</h3><p>The way younger people live shapes the homes and how the company speaks.</p></div><div><h3>Sustainability focused</h3><p>Practical choices that save energy and make homes cheaper to run.</p></div></div></div>
+<section class="dest sea"><div class="w"><div class="hd"><h2>The Med</h2><p>Ras el Hekma, North Coast. The company’s first flagship project in Egypt, a group of villages around lagoons and the beach.</p></div><ul><li><h3>GEO</h3><p>Active-living village around a 450 m lagoon, with the first LA7 clubhouse and hotel.</p><p class="ft">Chalets and villas, 119 to 234 m²</p><a href="https://www.peopleandplacesint.com/projects/village/geo">Photos on the official site</a></li><li><h3>LUMA</h3><p>Mostly one-storey villas, each with a wide front to the sea.</p><p class="ft">Villas, 307 to 790 m²</p><a href="https://www.peopleandplacesint.com/projects/village/luma">Photos on the official site</a></li><li><h3>Sachi Living</h3><p>Serviced beach homes with a social house and restaurant, created with Baky Hospitality. Architect: Alchemy Architecture.</p><p class="ft">Studios to villas, 75 to 268 m²</p><a href="https://www.peopleandplacesint.com/projects/village/sachi-living">Photos on the official site</a></li><li><h3>The Gray</h3><p>A beach hotel with residences run by Campbell Gray, and more homes beside a lagoon of 11,000 m².</p><p class="ft">Hotel and residences</p></li><li><h3>The Mediterranean and Waterfall Village</h3><p>Two of the first villages, both launched in 2022.</p><p class="ft">Launched August and September 2022</p></li></ul><p class="src"><a href="https://www.peopleandplacesint.com/projects/the-med-ras-el-hekma">See The Med on the official site</a></p></div></section>
+<section class="dest hill"><div class="w"><div class="hd"><h2>Hills of One</h2><p>Sphinx City, west of Cairo, across from Sphinx International Airport. First homes, with a boulevard, a lake club and a triathlon track.</p></div><ul><li><h3>Beige Residence</h3><p>Apartments among swimmable water, a walking and cycling path, and a community centre with a shared kitchen.</p><p class="ft">2 and 3 bedrooms, 129 and 182 m²</p><a href="https://www.peopleandplacesint.com/projects/village/beige-residence">Photos on the official site</a></li><li><h3>Keys</h3><p>Seven serviced buildings with cafés, pools and co-working. Each has its own welcome hall.</p><p class="ft">Studios to 3 bedrooms, 46 to 144 m²</p><a href="https://www.peopleandplacesint.com/projects/village/keys">Photos on the official site</a></li><li><h3>Villas and lofts</h3><p>Lake-Front Villas, Boulevard Hill, North Villas and Pine Lanes.</p><p class="ft">Villas, townhouses and lofts</p></li><li><h3>The Gray Residences and Lake-side Club</h3><p>Serviced homes and a lake club, both run by Campbell Gray.</p><p class="ft">Residences and club</p></li></ul><p class="src"><a href="https://www.peopleandplacesint.com/projects/hills-of-one-new-zayed" style="color:var(--ink)">See Hills of One on the official site</a></p></div></section>
+<div class="w"><div class="head" style="padding-bottom:0"><h2>From the pyramids to today</h2></div><div class="yr"><div><b>2022</b><dl><dt>June</dt><dd>Launch at the Great Pyramids of Giza</dd><dt>July</dt><dd>The Med launched</dd><dt>October</dt><dd>Partnership with Campbell Gray</dd><dt>December</dt><dd>Construction award for The Med, EGP 1.6 billion</dd></dl></div><div><b>2023</b><dl><dt>March</dt><dd>Headquarters opened in Cairo Business Park</dd><dt>May</dt><dd>Building started at The Med</dd><dt>July</dt><dd>LA7 signed for a fitness hotel; beach opened</dd><dt>November</dt><dd>Hills of One launched; Park St. showroom opened</dd></dl></div><div><b>2024</b><dl><dt>May</dt><dd>The Gray Residences launched</dd><dt>July</dt><dd>GEO and LA7 Homes launched; Gray Beach Club opened</dd><dt>September</dt><dd>Fluidra joined for The Med lagoons</dd><dt>October</dt><dd>Lake-Side Club and Pine Lanes launched</dd></dl></div><div><b>2025</b><dl><dt>April</dt><dd>LUMA launched</dd><dt>May</dt><dd>Lake Front Villas launched</dd><dt>July</dt><dd>The Med Beach Clubhouse opened</dd><dt>November</dt><dd>Beige Residence launched</dd></dl></div></div>
+<h2>Who leads it</h2><div class="ppl"><div><h3>Khaled El Assal</h3><p>Co-founder</p></div><div><h3>Mohamed Khaled El Assal</h3><p>Co-founder</p></div><div><h3>Karim Khaled El Assal</h3><p>Co-founder</p></div><div><h3>Nabil Amasha</h3><p>Co-founder and CEO</p></div><div><h3>Ahmed Seoudy</h3><p>Co-CEO</p></div></div>
+<h2>Where it works now</h2><div class="three" style="padding-top:20px"><div><h3>Head office</h3><p>Building A12, Cairo Business Park, New Cairo</p></div><div><h3>Sheikh Zayed</h3><p>Showroom 2002, Park St.</p></div><div><h3>North Coast</h3><p>Hacienda White, unit 29</p></div></div></div>
+<img src="a/p06.webp" width="2400" height="1350" loading="lazy" alt="Our proposal: people sitting in the south garden" style="width:100%;max-height:560px;object-fit:cover">
+<div class="w"><div class="head" style="padding-bottom:50px"><h2>What our headquarters adds</h2><p class="sub">The company builds communities for its clients. Our proposal gives its own teams one too: clients, designers and staff share courtyards, gardens and light.</p><p style="margin-top:20px"><a class="btn" href="https://www.peopleandplacesint.com/">Visit the official website</a></p><p class="fine">Company facts are from peopleandplacesint.com, read on 30 December 2026.</p></div></div></main>
+
+
+<style>
+footer{background:var(--ink);color:#f3e5db}
+footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;padding-block:34px 40px}
+footer h3{font-size:16px;margin-bottom:4px}footer p{font-size:15px;color:#dcc5b8}
+@media(max-width:800px){footer .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="foot"><div class="w"><div><h3>Design</h3><p>Mariam Ahmed<br>Ihab Ahmed</p></div><div><h3>Supervision</h3><p>Prof. Dr. Hisham Gabr, Dr. Ahmed Huzayen<br>TA Mohanad ElTayeb, TA Nour Hazem</p></div><div><h3>About this website</h3><p>A student architecture project, semester 9. It is a design proposal and not an official People & Places website.</p></div></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;color:var(--ink);background:var(--rose)}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 20px;font-weight:700;gap:12px}
+.x{min-height:44px;padding:0 16px;margin-right:-6px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700}
+#mn a{display:block;padding:11px 20px;font:italic 800 30px/1.15 'Red Hat Display',Avenir,sans-serif;text-decoration:none}
+#zm{overflow:hidden}
+#zp{position:absolute;inset:60px 0 0;overflow:hidden;touch-action:none;cursor:grab;background:#fcf9f4}
+#zp.dk{background:#22110c}
+#zp img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+.zb{position:absolute;right:16px;bottom:22px;display:flex;gap:8px}
+.zb button{width:50px;height:50px;text-align:center;border-radius:6px;background:var(--ink);color:#fff;font-size:26px;line-height:1;outline:1px solid #fff5}
+</style>
+<dialog id="mn" aria-label="Menu"><div class="bar"><span>Menu</span><button class="x">Close</button></div><nav id="ml"></nav></dialog>
+<dialog id="zm" aria-labelledby="zt"><div class="bar"><span id="zt"></span><button class="x">Close</button></div><div id="zp"><img id="zi" alt=""></div><div class="zb"><button id="zo" aria-label="Zoom out">&minus;</button><button id="zn" aria-label="Zoom in">+</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), FL=[{"k": "B", "n": "Basement", "t": "Parking", "d": "Ramps on the east and west sides, with lifts and stairs to the floors above.", "p": "base", "r": [["basement-car-park", "Basement car park", 0]]}, {"k": "GF", "n": "Ground floor", "t": "Public zone", "d": "Reception, client lounge, café and events, open to the gardens.", "p": "gf", "r": [["GF-047", "Entrance Lobby", 934], ["GF-049", "Café Terrace & Courtyard Seating", 921], ["GF-050", "Event Foyer & Pre-Function", 786], ["GF-051", "VIP Entrance & Lift Lobby", 650], ["GF-048", "Kids Play Area", 635], ["GF-052", "Service Counters", 621], ["GF-053", "Client Lounge", 524], ["GF-054", "Café", 410]]}, {"k": "1F", "n": "First floor", "t": "Sales and marketing", "d": "Sales, marketing and branding teams, with client meeting rooms.", "p": "f1", "r": [["1F-047", "Digital Marketing & Media, Open Office", 1190], ["1F-046", "Marketing Department, Open Office (1/2)", 1151], ["1F-048", "Branding & Communications, Open Office", 1003], ["1F-050", "CRM & Sales Operations", 850], ["1F-054", "Sales Department, Open Office A", 737], ["1F-055", "Key Accounts & Corporate Sales", 727], ["1F-052", "Branding Team Zone", 704], ["1F-056", "Sales Department, Open Office B", 646]]}, {"k": "2F", "n": "Second floor", "t": "Architecture and development", "d": "Open design studios around the courtyards.", "p": "f2", "r": [["2F-039", "Architecture Studio", 871], ["2F-040", "BIM & Technical Office", 717], ["2F-041", "Courtyard Café & Lounge", 671], ["2F-042", "Design Studio East", 614], ["2F-043", "Development Department, Open Office", 612], ["2F-044", "Courtyard Lounge", 525], ["2F-045", "Interior Design Studio", 484], ["2F-046", "Project Management, Open Office", 469]]}, {"k": "3F", "n": "Third floor", "t": "Administration", "d": "Private offices, accounting, HR and procurement.", "p": "f3", "r": [["3F-077", "Accounting, Open Office", 640], ["3F-079", "Administration & Operations", 391], ["3F-078", "Procurement & Tendering", 329], ["3F-082", "HR, Open Office", 263], ["3F-080", "Finance, Open Office", 251], ["3F-083", "Bridge Lobby & Training Foyer", 225], ["3F-084", "Facilities & Fleet Team", 224], ["3F-087", "Legal Department", 171]]}, {"k": "4F", "n": "Fourth floor", "t": "Executive management", "d": "Offices, boardroom and executive lounge at the top of the building.", "p": "f4", "r": [["4F-064", "Advisory & Project Teams", 640], ["4F-065", "Strategy & Corporate Planning", 516], ["4F-066", "Executive Lounge", 391], ["4F-067", "Directors Gallery", 324], ["4F-068", "Executive Support Team", 241], ["4F-069", "Bridge Lobby & Lounge", 236], ["4F-070", "Boardroom Foyer & Breakout", 195], ["4F-073", "Project Team Zone", 138]]}], SZ={"gf": [4600, 3497], "f1": [4600, 3381], "f2": [4600, 3327], "f3": [4600, 3327], "f4": [4600, 3327], "site": [4600, 3858], "north": [6000, 797], "east": [6000, 1118], "south": [6000, 804], "west": [6000, 1126], "aa": [6000, 1053], "bb": [6000, 1163], "s3d": [7000, 1274], "s3s": [6000, 1968], "p01": [2400, 1350], "p02": [2400, 1350], "p03": [2400, 1350], "p04": [2400, 1350], "p05": [2400, 1350], "p06": [2400, 1350], "p07": [2400, 1350], "p08": [2400, 1350], "p09": [2400, 1350], "p10": [2400, 1350], "p11": [2400, 1350], "p12": [2400, 1350], "p13": [2400, 1350], "p14": [2400, 1350], "p15": [2400, 1350], "an1": [2400, 1715], "an2": [2400, 1715], "an3": [2400, 1715], "an4": [2400, 1715], "an5": [2400, 1715], "an6": [2400, 1715], "hero": [2400, 1219], "sus": [1600, 469], "base": [4201, 2573], "expl": [4001, 2865], "panel1": [9000, 1688], "panel2": [9000, 1688], "det": [6501, 2262], "val": [6001, 777], "frm": [6000, 903], "sst": [3401, 1560]};
+const PAGES=[['video','Walkthrough video','A tour of the building, from sunrise to night','film'],['model','3D model','Go to any room by name','p03'],['floors','Floor by floor','Six levels and their main spaces','expl'],['concept','Concept','People, spaces, form and site','p10'],['drawings','Drawings','Plans, sections and elevations','s3s'],['shots','Shots','Outside and inside','p09'],['panels','Panels','The two presentation sheets','panel1'],['company','The company','Its projects, story and people','p06']];
+const TILE={film:'p01',expl:'p13',panel1:'p04'};
+$('go').innerHTML=PAGES.map(([k,t,d,p],i)=>`<a href="#${k}"><div class="im"><img src="a/${TILE[p]||p}${i?'_s':''}.webp" alt="" ${i>2?'loading="lazy"':''}></div><h2>${t}</h2><p>${d}</p></a>`).join('');
+$('nav').innerHTML=PAGES.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('');
+$('ml').innerHTML=[['home','Home'],...PAGES].map(([k,t])=>`<a href="#${k}">${t}</a>`).join('');
+const pic=(k,t,c='',s='_s')=>`<button class="pic ${c}" data-k="${k}" data-t="${t}"><img src="a/${k}${s}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy"><span>${t}<i>Zoom in</i></span></button>`;
+
+/* walkthrough video: streams; if a viewer cannot stream it, loads the whole file */
+const vd=$('vd'),VS='a/walkthrough.mp4';let whole=null,aim=null;vd.src=VS;
+const say=t=>{$('vm').hidden=!t;$('vm').textContent=t};
+const loadWhole=()=>whole??=(async()=>{say('Loading the video');vd.removeAttribute('src');vd.load();
+  try{const q=await fetch(VS);if(!q.ok)throw 0;vd.src=URL.createObjectURL(new Blob([await q.arrayBuffer()],{type:'video/mp4'}));vd.preload='auto';vd.load();say(aim===null?'The video is ready. Press play.':'')}
+  catch{say('The video did not load. Check the connection and reload the page.')}})();
+const canSkip=()=>vd.seekable.length&&vd.seekable.end(vd.seekable.length-1)>vd.duration-2;
+function jump(){if(aim===null||!vd.readyState)return;if(!vd.src.startsWith('blob:')&&(whole||!canSkip())){loadWhole();return}vd.currentTime=aim;aim=null;vd.play().catch(()=>{})}
+vd.addEventListener('error',()=>{if(!whole)loadWhole()});vd.addEventListener('loadedmetadata',jump);
+$('vc').onclick=e=>{const b=e.target.closest('button');if(!b)return;aim=+b.dataset.s;vd.scrollIntoView({block:'center'});if(vd.readyState)jump();else if(!whole){vd.preload='auto';vd.load()}};
+vd.addEventListener('timeupdate',()=>{let n=-1;[...$('vc').children].forEach((b,i)=>{if(+b.dataset.s<=vd.currentTime+.1)n=i});[...$('vc').children].forEach((b,i)=>b.setAttribute('aria-current',i===n))});
+
+/* floors */
+$('fp').innerHTML=FL.map((f,i)=>`<button data-i="${i}">${f.n}</button>`).join('');
+function floor(i){const f=FL[i];[...$('fp').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const b=$('fi');b.dataset.k=f.p;b.dataset.t=f.n+' plan';b.innerHTML=`<img src="a/${f.p}_s.webp" width="${SZ[f.p][0]}" height="${SZ[f.p][1]}" alt="${f.n} plan"><span>${f.n} plan<i>Zoom in</i></span>`;
+  const hi=new Image();hi.onload=()=>{if(b.dataset.k===f.p)b.firstChild.src=hi.src};if(innerWidth>800)hi.src=`a/${f.p}.webp`;
+  $('ft').textContent=f.t;$('fd').textContent=f.d;$('fn').hidden=f.k==='B';
+  $('fr').innerHTML=f.r.map(([id,n,a])=>`<a href="#model-${id}"><span>${n}</span><small>${a?a.toLocaleString('en')+' m²':'See it in 3D'}</small></a>`).join('')}
+$('fp').onclick=e=>{const b=e.target.closest('button');if(b)floor(+b.dataset.i)};floor(1);
+
+/* concept */
+$('form').innerHTML=[['Site','The mass follows the plot and its two street approaches.'],['One mass','All departments start under a single roof.'],['Gathering','Four round courtyards bring in light, air and people.'],['Shift','Each floor turns, so every team gets its own view.'],['Terraces','The steps between floors become roof gardens.'],['Final form','Tapered panels and timber fins shade the glass.']].map(([t,d],i)=>`<li><img src="a/form${i+1}.webp" width="720" height="417" alt="" loading="lazy"><h3>${i+1}. ${t}</h3><p>${d}</p></li>`).join('');
+$('an').innerHTML=['Site and surroundings','Vehicle access','Pedestrian access','Sun path','Prevailing wind','The response'].map((t,i)=>pic('an'+(i+1),t)).join('');
+$('sd').innerHTML=pic('sst','Sustainability diagram');
+$('sus').innerHTML=[['Round courtyards','Light for deep floors. Warm air rises out.'],['Roof terraces','The steps between floors become gardens.'],['Timber fins','Shade the upper glass from low sun.'],['White tapered panels','Cut direct sun on the middle floors.'],['Trees and planting','Shade and cool the forecourt.'],['Glass, aluminium mullions','Daylight and views, set back in shade.'],['Stone paving','A light surface that takes in less heat.'],['Overhanging floors','Each turn shades the glass below.']].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* people and spaces */
+const G=['Clients and families','Sales and marketing','Designers','Administration','Executives'],Q=['Round courtyards','Cafés and lounges','Client meeting rooms','Showroom and show home','Event hall','Design studios','Boardroom'];
+const E=[[0,1,2,3,4],[0,1,2,3,4],[0,1],[0,1],[0,1,4],[1,2],[3,4]];
+const net=$('net'),nl=$('nl'),nr=$('nr'),ns=net.querySelector('svg');
+nl.innerHTML=G.map((t,i)=>`<button data-l="${i}" aria-pressed="false">${t}</button>`).join('');nr.innerHTML=Q.map((t,i)=>`<button data-r="${i}" aria-pressed="false">${t}</button>`).join('');
+let sel=['r',0];
+function wire(){const b=net.getBoundingClientRect();if(!b.width)return;let o='';E.forEach((l,r)=>l.forEach(g=>{const a=nl.children[g].getBoundingClientRect(),c=nr.children[r].getBoundingClientRect(),x=a.right-b.left,y=a.top+a.height/2-b.top,u=c.left-b.left,v=c.top+c.height/2-b.top,m=(x+u)/2,on=sel&&(sel[0]==='l'?sel[1]===g:sel[1]===r);o+=`<path class="${on?'on':''}" d="M${x} ${y}C${m} ${y} ${m} ${v} ${u} ${v}"/>`}));ns.innerHTML=o;net.classList.toggle('act',!!sel);
+  [...nl.children].forEach((e,i)=>{e.setAttribute('aria-pressed',!!sel&&sel[0]==='l'&&sel[1]===i);e.classList.toggle('on',!!sel&&sel[0]==='r'&&E[sel[1]].includes(i))});[...nr.children].forEach((e,i)=>{e.setAttribute('aria-pressed',!!sel&&sel[0]==='r'&&sel[1]===i);e.classList.toggle('on',!!sel&&sel[0]==='l'&&E[i].includes(sel[1]))});
+  const all=l=>l.length===G.length?'everyone':l.map(i=>G[i].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1');
+  $('nt').textContent=!sel?'':sel[0]==='r'?`${Q[sel[1]]}: shared by ${all(E[sel[1]])}.`:`${G[sel[1]]} use ${E.filter(l=>l.includes(sel[1])).length} of the ${Q.length} spaces shown here.`}
+net.onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.l!==undefined?['l',+b.dataset.l]:['r',+b.dataset.r];sel=sel&&sel[0]===n[0]&&sel[1]===n[1]?null:n;wire()};
+const nro=new ResizeObserver(wire);nro.observe(net);
+$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';[...$('pk').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',on&&x===b));$('pl').classList.toggle('f',on);$('pl').querySelectorAll('polygon').forEach(p=>p.classList.toggle('hi',on&&p.classList.contains(b.dataset.g)))};
+
+/* drawings */
+const D={Plans:[['site','Site plan 1:400','wide'],['base','Basement plan 1:400','wide'],['gf','Ground floor plan 1:200','wide'],['f1','First floor plan 1:200'],['f2','Second floor plan 1:200'],['f3','Third floor plan 1:200'],['f4','Fourth floor plan 1:200'],['expl','Exploded view','wide']],
+Sections:[['aa','Section A-A 1:200','wide'],['bb','Section B-B 1:200','wide'],['s3d','3D section through the courtyards','wide'],['s3s','3D section through the spiral stair','wide']],
+Elevations:[['north','North elevation 1:200','wide'],['south','South elevation 1:200','wide'],['east','East elevation 1:200','wide'],['west','West elevation 1:200','wide']]};
+$('dp').innerHTML=Object.keys(D).map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
+$('dr').innerHTML=Object.entries(D).map(([t,l],i)=>`<section id="ds${i}"><h2>${t}</h2><div class="dr">${l.map(([k,n,c])=>pic(k,n,c)).join('')}</div></section>`).join('');
+$('dp').onclick=e=>{const b=e.target.closest('button');if(b)$('ds'+b.dataset.i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('pn').innerHTML=pic('panel1','Sheet 1: concept, site, ground and first floors','wide')+pic('panel2','Sheet 2: upper floors, sections, details, elevations','wide');
+fetch('People_and_Places_panels.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&/pdf/.test(r.headers.get('content-type')))$('pdf').hidden=false}).catch(()=>{});
+
+/* shots */
+const shots=l=>l.map(([k,t])=>`<button data-k="p${k}" data-t="${t}" data-dark="1"><img src="a/p${k}_s.webp" srcset="a/p${k}_s.webp 900w,a/p${k}.webp 2400w" sizes="(max-width:1240px) 100vw,1200px" width="2400" height="1350" alt="" loading="lazy">${t}</button>`).join('');
+$('so').innerHTML=shots([['01','Arrival at the drop-off'],['04','Entrance garden'],['05','Garden entrance'],['02','Timber fins and bridge'],['03','Bird’s-eye view'],['06','South garden']]);
+$('si').innerHTML=shots([['10','Inside a courtyard'],['09','Main spiral stair'],['07','Reception'],['08','Client lounge'],['11','Courtyard lounge'],['12','Café'],['13','Design studio'],['14','Courtyard desks'],['15','Open office']]);
+
+/* pages */
+const V=['home',...PAGES.map(p=>p[0])];let first=true;
+function show(){const h=location.hash.slice(1),room=h.startsWith('model-')?h.slice(6):'',k=room?'model':V.includes(h)?h:'home';
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  V.forEach(v=>$('v-'+v).hidden=v!==k);$('foot').hidden=k==='model';
+  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(k!=='video')$('vd').pause();
+  if(k==='model'){let f=$('mf').firstChild;const ok=/^[\w-]+$/.test(room)?'#'+room:'';
+    if(!f||(ok&&f.dataset.r!==ok)){const n=document.createElement('iframe');n.title='3D model of the building';n.src='m/guide.html'+ok;n.dataset.r=ok;$('mf').replaceChildren(n)}}
+  document.title=(k==='home'?'':PAGES.find(p=>p[0]===k)[1]+' | ')+'People & Places HQ';
+  if(!first){scrollTo(0,0);$('v-'+k).querySelector('h1').focus({preventScroll:true})}first=false}
+addEventListener('hashchange',show);show();
+$('mb').onclick=()=>$('mn').showModal();$('ml').onclick=()=>$('mn').close();
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* zoom viewer */
+const box=$('zp'),im=$('zi'),pt=new Map();let z={w:1,h:1,s:1,x:0,y:0,min:1},turn=0,last=0;
+function paint(){const W=box.clientWidth,H=box.clientHeight,w=z.w*z.s,h=z.h*z.s;z.x=w<=W?(W-w)/2:Math.max(W-w,Math.min(0,z.x));z.y=h<=H?(H-h)/2:Math.max(H-h,Math.min(0,z.y));im.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`}
+function zoomAt(f,cx=box.clientWidth/2,cy=box.clientHeight/2){const s=Math.min(Math.max(z.s*f,z.min),Math.max(1.5,z.min*3)),r=s/z.s;z.x=cx-(cx-z.x)*r;z.y=cy-(cy-z.y)*r;z.s=s;paint()}
+function open(k,t,dark){const n=++turn,[w,h]=SZ[k];$('zt').textContent=t;im.alt=t;box.classList.toggle('dk',!!dark);im.style.width=w+'px';im.style.height=h+'px';im.src=`a/${k}_s.webp`;$('zm').showModal();pt.clear();
+  const W=box.clientWidth,H=box.clientHeight,min=Math.min(W/w,H/h);z={w,h,min,s:w/h>2.5&&W<H?Math.min(H*.5/h,min*4):min,x:0,y:0};paint();
+  const big=new Image();big.onload=()=>{if(n===turn)im.src=big.src};big.src=`a/${k}.webp`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k,b.dataset.t,b.dataset.dark)});
+const at=e=>{const r=box.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);const p=at(e);pt.set(e.pointerId,p);if(pt.size===1){if(e.timeStamp-last<300){zoomAt(z.s>z.min*1.7?z.min/z.s:3,p.x,p.y);last=0}else last=e.timeStamp}};
+box.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const b=at(e);if(Math.hypot(b.x-a.x,b.y-a.y)>3)last=0;
+  if(pt.size===1){z.x+=b.x-a.x;z.y+=b.y-a.y;paint()}
+  else{const o=[...pt].find(p=>p[0]!==e.pointerId)[1],d=p=>Math.hypot(p.x-o.x,p.y-o.y)||1;z.x+=(b.x-a.x)/2;z.y+=(b.y-a.y)/2;zoomAt(d(b)/d(a),(b.x+o.x)/2,(b.y+o.y)/2)}
+  pt.set(e.pointerId,b)};
+box.onpointerup=box.onpointercancel=e=>pt.delete(e.pointerId);
+box.addEventListener('wheel',e=>{e.preventDefault();const p=at(e);zoomAt(Math.exp(-e.deltaY*.0015),p.x,p.y)},{passive:false});
+$('zn').onclick=()=>zoomAt(1.6);$('zo').onclick=()=>zoomAt(1/1.6);
+addEventListener('resize',()=>{if($('zm').open){z.min=Math.min(box.clientWidth/z.w,box.clientHeight/z.h);z.s=Math.max(z.s,z.min);paint()}});
+}
+</script>
+</body>
+</html>

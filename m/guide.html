@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>People & Places HQ 3D guide</title>
+<meta name="claude:search" content="Interactive 3D model of the People & Places HQ building, corrected to the final plans, with a searchable list of every named room, courtyard, entrance and ramp by floor. Pick a name and stand there: turn 360 degrees, walk, follow arrows to the next rooms, or see the floor from above. Evening light, walnut, terracotta and olive like architectural renders; also a virtual tour or room finder.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcf9f4,#241814);--ink:light-dark(#22110c,#f8eee6);--soft:light-dark(#6a5148,#cdb5a8);--line:light-dark(#e5cdbf,#4a352d);--rose:light-dark(#dbbbab,#6b463a);--hit:light-dark(#4a2f28,#e9c4b1);--onhit:light-dark(#fcf9f4,#241814);--sky:light-dark(#ecdcd1,#35241e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,Helvetica,sans-serif;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/340px minmax(0,1fr)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--hit);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.top{padding:20px 20px 0}
+h1{font-size:26px;line-height:1.05;margin:0 0 14px;font-weight:700}
+#q{width:100%;height:46px;padding:0 14px;border:1px solid var(--soft);border-radius:4px;background:transparent}
+#q::placeholder{color:var(--soft);opacity:1}
+#floors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:12px}
+#floors button{height:44px;border-radius:4px;background:var(--line);font-weight:700;font-size:15px}
+#floors [aria-pressed=true]{background:var(--hit);color:var(--onhit)}
+#fname{margin:14px 0 0;padding-bottom:10px;font-size:15px;color:var(--soft)}
+#list{overflow-y:auto;flex:1;padding:0 20px 24px;overscroll-behavior:contain}
+#list h2{font-size:15px;margin:18px 0 4px}
+#list h2:first-child{margin-top:4px}
+#list button{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:baseline;text-align:left;padding:11px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:4px}
+#list button:hover{background:var(--line)}
+#list [aria-current=true]{background:var(--hit);color:var(--onhit)}
+#list small{flex:none;font-size:13px;color:var(--soft)}
+#list [aria-current=true] small{color:inherit}
+#list p{color:var(--soft)}
+main{position:relative;overflow:hidden;background:var(--sky)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;padding:6px 8px;border-radius:3px;display:none;will-change:transform}
+#labels .on{background:var(--hit);color:var(--onhit);font-weight:700}
+#here{position:absolute;left:16px;top:16px;background:var(--bg);padding:10px 14px;border-radius:4px;max-width:calc(100% - 32px)}
+#here b{display:block;font-size:20px;line-height:1.15}
+#here span{font-size:14px;color:var(--soft)}
+#bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+#bar>*{pointer-events:auto;background:var(--bg);border-radius:4px;min-height:44px}
+#bar>button,.seg button{padding:0 14px;height:44px;border-radius:4px}
+.seg{display:flex}
+#bar [aria-pressed=true]{background:var(--hit);color:var(--onhit)}
+#pad{position:absolute;right:16px;bottom:76px;display:none;grid-template-columns:repeat(3,48px);gap:4px}
+#pad button{width:48px;height:48px;background:var(--bg);border-radius:4px;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad svg{width:20px;height:20px;fill:currentColor;pointer-events:none}
+.inside #pad{display:grid}.inside #names{display:none}#bar :disabled{color:var(--soft);cursor:default;text-decoration:line-through}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:var(--sky);text-align:center;padding:24px}
+#load i{display:block;width:min(260px,60vw);height:6px;background:var(--rose);margin:auto}
+#load u{display:block;height:100%;width:3%;background:var(--hit)}
+#sheet{display:none}
+#go{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#go button{position:absolute;left:0;top:0;pointer-events:auto;display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;background:rgba(252,249,244,.94);color:#22110c;font-size:15px;white-space:nowrap;max-width:240px}
+#go span{overflow:hidden;text-overflow:ellipsis}
+#go svg{width:22px;height:22px;flex:none;fill:#4a2f28}
+#see{display:none}.has #see{display:block}
+#photo{position:absolute;inset:0;background:#1a0f0b;display:none;z-index:3}
+#photo.on{display:block}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#photo button{position:absolute;right:16px;top:16px;height:44px;padding:0 16px;background:#fcf9f4;color:#22110c;border-radius:4px}
+#photo p{position:absolute;left:16px;bottom:16px;margin:0;background:#fcf9f4;color:#22110c;padding:8px 12px;border-radius:4px;font-size:14px;max-width:calc(100% - 32px)}
+@media(max-width:760px){
+body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+main{grid-row:1}
+aside{grid-row:2;height:46dvh;border:0;border-top:1px solid var(--line)}
+.shut aside{height:auto}.shut #list,.shut #floors,.shut #fname,.shut #q{display:none}
+.top{padding:10px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.shut .top{padding-bottom:10px}
+h1{font-size:18px;margin:0}
+#sheet{display:block;height:44px;padding:0 14px;background:var(--line);border-radius:4px}
+#q,#floors,#fname{grid-column:1/-1}#q{margin-top:8px;height:44px}
+#floors{margin-top:8px}
+#floors button{font-size:14px}
+#fname{display:none}
+#list{padding:6px 16px 20px}
+#here{left:10px;top:10px;padding:8px 12px}#here b{font-size:17px}
+#bar{left:10px;right:10px;bottom:10px;gap:6px}#bar>button,.seg button{padding:0 11px;font-size:15px}
+#pad{right:10px;bottom:112px}
+}
+</style>
+<aside>
+  <div class="top">
+    <h1>People & Places HQ</h1>
+    <button id="sheet" aria-expanded="true">Hide list</button>
+    <input id="q" type="search" placeholder="Search all places" aria-label="Search all places" autocomplete="off">
+    <div id="floors" role="group" aria-label="Choose a floor"></div>
+    <p id="fname"></p>
+  </div>
+  <div id="list"></div>
+</aside>
+<main id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D model of the building"></canvas>
+  <div id="labels"></div>
+  <div id="go"></div>
+  <div id="here" aria-live="polite"><b id="hn">Whole building</b><span id="hs"></span></div>
+  <div id="pad" aria-label="Walk">
+    <button data-k="q" aria-label="Turn left"><svg viewBox="0 0 20 20"><path d="M8 3 2 8l6 5V10c4 0 7 1 9 6 0-7-4-10-9-10z"/></svg></button>
+    <button data-k="w" aria-label="Walk forward"><svg viewBox="0 0 20 20"><path d="M10 3 17 14H3z"/></svg></button>
+    <button data-k="e" aria-label="Turn right"><svg viewBox="0 0 20 20"><path d="m12 3 6 5-6 5V10c-4 0-7 1-9 6 0-7 4-10 9-10z"/></svg></button>
+    <button data-k="a" aria-label="Step left"><svg viewBox="0 0 20 20"><path d="M3 10 14 3v14z"/></svg></button>
+    <button data-k="s" aria-label="Walk back"><svg viewBox="0 0 20 20"><path d="M10 17 3 6h14z"/></svg></button>
+    <button data-k="d" aria-label="Step right"><svg viewBox="0 0 20 20"><path d="M17 10 6 17V3z"/></svg></button>
+  </div>
+  <div id="bar">
+    <button id="whole" aria-pressed="true">Whole building</button>
+    <div class="seg" role="group" aria-label="How to look at the place"><button id="above" aria-pressed="false">From above</button><button id="eye" aria-pressed="false">Eye level</button></div>
+    <button id="see">See the render</button>
+    <button id="names" aria-pressed="true">Names</button>
+    <button id="furn" aria-pressed="true">Furniture</button>
+  </div>
+  <div id="photo"><img id="pi" alt=""><button id="pn" style="right:112px">Next render</button><button id="px">Close</button><p id="pc"></p></div>
+  <div id="load"><b id="lt">Opening the model</b><i><u id="lb"></u></i></div>
+</main>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/controls/OrbitControls.js":"./lib/OrbitControls.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------- data ----------
+// Model coordinates are plan metres (x, y) with z up. Here: X = x - OX, Y = z, Z = OY - y.
+const OX = 343, OY = 62;
+const $ = id => document.getElementById(id);
+const FL = [
+  { k: 'S', t: 'Outside', n: 'Outside: entrances, gardens, cars', z: 0 },
+  { k: 'B', t: 'B', n: 'Basement: parking and plant', z: -2.85 },
+  { k: 'GF', t: 'G', n: 'Ground floor: public zone', z: 2 },
+  { k: '1F', t: '1', n: 'First floor: sales and marketing', z: 7 },
+  { k: '2F', t: '2', n: 'Second floor: architecture and development', z: 11 },
+  { k: '3F', t: '3', n: 'Third floor: administration', z: 15 },
+  { k: '4F', t: '4', n: 'Fourth floor: executive management', z: 19 },
+];
+const FO = { B: 0, GF: 1, '1F': 2, '2F': 3, '3F': 4, '4F': 5, Roof: 6 };
+const fl = k => FL.find(f => f.k === k);
+const KINDS = ['Arriving', 'Gardens', 'Cars and ramps', 'Courtyards and main stair', 'Main spaces', 'Meeting rooms', 'Directors and managers', 'Numbered offices', 'Services and stores', 'Corridors and lobbies', 'Washrooms'];
+const V = (x, y, z) => new THREE.Vector3(x - OX, z, OY - y);
+let P = [], byId = {};
+
+// ---------- look: colours sampled from the renders on the final panels ----------
+// name: [colour, second colour, roughness, noise scale (x, up, z), mirror]
+const MAT = {
+  plaster: ['e9dfd1', 'e3d8c8', .8, [1.3, 1.3, 1.3]], concrete: ['ddd5c9', 'd1c7b9', .8, [.9, .9, .9]], column: ['cbc2b6', 'bdb3a6', .75, [1.6, 1.6, 1.6]],
+  slab: ['eadfd0', 'e4d9c9', .85, [.4, .4, .4]], floor: ['b7ac9f', '9c9083', .16, [.55, .55, .55], .55], bfloor: ['a89e93', '91867b', .3, [.4, .4, .4], .22],
+  wood: ['7d5137', '593522', .42, [15, .9, 15], .05], fins: ['a36b45', '865436', .5, [9, .6, 9]], oak: ['bd915f', 'a07646', .45, [9, 1, 9]], brown: ['63402c', '55351f', .7, [3, 3, 3]],
+  olive: ['6b7443', '636c3e', .9, [55, 55, 55]], terra: ['bf6838', 'b05e32', .85, [55, 55, 55]], cream: ['e8decf', 'e1d6c5', .85, [40, 40, 40]], rug: ['cfc1ad', 'c4b6a1', 1, [40, 40, 40]], grey: ['aca39a', '9d948a', .7, [4, 4, 4]],
+  brass: ['cb9d4d', 'b98a3c', .3, [2, 2, 2]], dark: ['4d4844', '3e3935', .55, [2, 2, 2]], black: ['1c1b1b', '141313', .35, [2, 2, 2]], bronze: ['342b26', '292220', .45, [2, 2, 2]], metal: ['a39c94', '8f8880', .4, [2, 2, 2]], white: ['f2ede4', 'e8e2d7', .55, [2, 2, 2]],
+  leaf: ['4a6028', '3c5020', .9, [6, 6, 6]], trunk: ['5e4634', '4a3525', .95, [9, 2, 9]], steps: ['d7ccbd', 'c1b5a4', .6, [1, 1, 1]], stone: ['d5c9b8', 'bfb29f', .7, [1.2, 1.2, 1.2]],
+  lawn: ['7b8646', '65713a', 1, [3, 3, 3]], court: ['c8bcab', 'afa392', .45, [.8, .8, .8]], bed: ['59652f', '434f23', 1, [2.5, 2.5, 2.5]], flower: ['a0647f', '62703a', 1, [6, 6, 6]], path: ['b0745f', 'a06550', .85, [2, 2, 2]],
+  asphalt: ['5d5854', '4c4743', .8, [1.5, 1.5, 1.5]], pebble: ['beb4a6', '978c7e', .95, [9, 9, 9]], sand: ['d9cab4', 'cdbca4', 1, [.6, .6, .6]], line: ['f3eee6', 'e9e2d6', .7, [2, 2, 2]], play: ['c0724a', 'ac6140', .85, [2, 2, 2]], context: ['d5cabb', 'c9bcab', .95, [.3, .3, .3]],
+  lobby: ['b2b496', 'a5a789', .4, [1, 1, 1]], plantf: ['c0b5a9', 'b0a498', .6, [1, 1, 1]], access: ['8aa9b9', '7c9baa', .5, [1, 1, 1]],
+  carwhite: ['eeebe6', 'e6e2db', .3, [1, 1, 1], .12], cargrey: ['706e6c', '666462', .3, [1, 1, 1], .12], cardark: ['2d2d2f', '252527', .3, [1, 1, 1], .12], carsilver: ['bbbab7', 'b1b0ad', .3, [1, 1, 1], .12], carred: ['8f3e27', '823622', .3, [1, 1, 1], .12], carglass: ['15191c', '101315', .1, [1, 1, 1], .3],
+};
+const stage = $('stage'), canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+const small = Math.min(screen.width, screen.height) < 700;
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.6));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 1, 1600);
+const sun = new THREE.DirectionalLight(0xffffff, 1); scene.add(sun, sun.target);
+sun.castShadow = true; sun.shadow.mapSize.setScalar(small ? 2048 : 4096); sun.shadow.bias = -.0005;
+// one set of uniforms shared by every material
+const U = {
+  uSun: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Color() }, uWarm: { value: new THREE.Color() }, uSky: { value: new THREE.Color() }, uBounce: { value: new THREE.Color() }, uGlow: { value: 1 },
+  uMir: { value: null }, uMirM: { value: new THREE.Matrix4() }, uMirY: { value: -99 }, uJit: { value: new THREE.Vector2() }, uIn: { value: 0 }, uTime: { value: 0 }, uFlatBg: { value: 0 }, uBg: { value: new THREE.Color() },
+};
+const NOISE = `
+float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return n3(p)*.5+n3(p*2.1+7.)*.27+n3(p*4.3+3.)*.15+n3(p*8.7)*.08;}
+vec3 skyc(vec3 d){float y=d.y;vec3 c=mix(vec3(.93,.80,.64),vec3(.60,.74,.88),smoothstep(-.02,.30,y));c=mix(c,vec3(.24,.44,.72),smoothstep(.22,.95,y));
+ float s=max(dot(d,uSun),0.);c+=vec3(1.,.70,.42)*(pow(s,6.)*.22+pow(s,90.)*.5);
+ if(y>.02){vec2 q=d.xz/(y+.16);float k=fbm(vec3(q*1.5,1.7));k=smoothstep(.50,.74,k)*smoothstep(.02,.16,y);c=mix(c,vec3(1.,.93,.84),k*.8);}
+ return c;}
+`;
+const PROBE = `
+uniform highp sampler2DArray uVA,uVB;uniform vec4 uBA,uBB,uHA,uHB;uniform float uZA,uZB,uHasA,uHasB;uniform float uMode;
+uniform vec3 uSun,uSunC,uWarm,uSky,uBounce;uniform float uGlow,uIn,uMirY;uniform sampler2D uMir;uniform mat4 uMirM;uniform vec2 uJit;
+uniform vec3 uC2,uNS;uniform float uMk;varying vec3 vW;
+${NOISE}
+vec3 vol(highp sampler2DArray T,vec4 b,vec4 hs,float z0,vec3 p,vec3 n){
+ vec2 uv=vec2((p.x+${OX}.-b.x)/(b.y-b.x),(${OY}.-p.z-b.z)/(b.w-b.z));float h=p.y-z0;float a,t;
+ if(h<hs.y){a=0.;t=clamp((h-hs.x)/(hs.y-hs.x),0.,1.);}else if(h<hs.z){a=1.;t=(h-hs.y)/(hs.z-hs.y);}else{a=2.;t=clamp((h-hs.z)/(hs.w-hs.z),0.,1.);}
+ vec3 q=vec3(n.x,-n.z,n.y),w=q*q,r=vec3(0.);
+ for(int i=0;i<3;i++){float d=float(i)*2.+(q[i]<0.?1.:0.);vec3 lo=texture(T,vec3(uv,a*6.+d)).rgb,hi=texture(T,vec3(uv,(a+1.)*6.+d)).rgb;lo*=lo;hi*=hi;r+=w[i]*mix(lo,hi,t);}
+ return r*1.2;}
+vec3 gather(vec3 p,vec3 n){
+ vec3 k;vec3 q=p+n*.45;
+ if(uMode>1.5&&n.y<-.5&&uHasB>.5)k=vol(uVB,uBB,uHB,uZB,q,n);else if(uHasA>.5)k=vol(uVA,uBA,uHA,uZA,q,n);
+ else k=vec3(uIn*.45,mix(.32+.5*max(n.y,0.),.08,uIn),.05);
+ return k.x*uWarm+k.y*uSky+k.z*uBounce;}
+`;
+const white = new THREE.DataArrayTexture(new Uint8Array(4 * 24), 1, 1, 24); white.needsUpdate = true;
+const vols = {}; for (const f of ['B', 'GF', '1F', '2F', '3F', '4F']) vols[f] = { T: { value: white }, B: { value: new THREE.Vector4(0, 1, 0, 1) }, H: { value: new THREE.Vector4(0, 1, 2, 3) }, Z: { value: 0 }, has: { value: 0 } };
+const below = { GF: 'B', '1F': 'GF', '2F': '1F', '3F': '2F', '4F': '3F', Roof: '4F' };
+const cols = c => new THREE.Color('#' + c);
+function material(f, m) {
+  const d = MAT[m] || MAT.concrete, a = vols[f === 'S' ? 'GF' : f] || { ...vols['4F'], has: { value: 0 } }, b = vols[below[f]] || a;
+  const mt = new THREE.MeshStandardMaterial({ color: cols(d[0]), roughness: d[2], metalness: 0, flatShading: true, side: THREE.DoubleSide });
+  const own = { uVA: a.T, uBA: a.B, uHA: a.H, uZA: a.Z, uHasA: a.has, uVB: b.T, uBB: b.B, uHB: b.H, uZB: b.Z, uHasB: b.has, uMode: { value: m === 'slab' ? 2 : m === 'floor' || m === 'bfloor' ? 1 : 0 }, uC2: { value: cols(d[1]) }, uNS: { value: new THREE.Vector3(...d[3]) }, uMk: { value: d[4] || 0 } };
+  mt.onBeforeCompile = s => {
+    Object.assign(s.uniforms, own); for (const k in U) s.uniforms[k] = U[k];
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PROBE)
+      .replace('#include <color_fragment>', 'vec3 gn=normalize(cross(dFdx(vW),dFdy(vW)));float nz=fbm(vW*(uNS.x>5.&&uNS.y<2.&&abs(gn.y)>.6?vec3(uNS.x,1.,uNS.y):uNS)+3.);diffuseColor.rgb=mix(diffuseColor.rgb,uC2,smoothstep(.34,.66,nz));'+(m==='leaf'?'if(n3(vW*'+(f==='S'?'3.2':'15.')+')>.50)discard;':''))
+      .replace('#include <lights_fragment_end>', `
+vec3 wn=inverseTransformDirection(normal,viewMatrix);vec3 am=gather(vW,wn);irradiance+=am*3.14159;
+if(uMode>1.5&&wn.y<-.5)totalEmissiveRadiance+=diffuseColor.rgb*uWarm*uGlow*(.93+.14*nz);
+#include <lights_fragment_end>
+if(uMk>0.){vec3 wv=normalize(cameraPosition-vW);float fr=pow(1.-clamp(dot(wv,wn),0.,1.),4.);vec3 rc=am*.9;
+ if(uMode>.5&&uMode<1.5&&abs(vW.y-uMirY)<.05){vec4 q=uMirM*vec4(vW,1.);vec2 e=q.xy/q.w+(uJit+(nz-.5)*vec2(.012,.03))*(.35+nz*.9);rc=texture2D(uMir,e).rgb;}
+ reflectedLight.indirectSpecular+=rc*(uMk*.42+(1.-uMk*.42)*fr*.75);}`);
+  };
+  mt.customProgramCacheKey = () => 'pp5' + (m === 'leaf' ? f === 'S' ? 'o' : 'i' : '');
+  return mt;
+}
+const glassMat = new THREE.ShaderMaterial({
+  uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: 'varying vec3 vW;void main(){vW=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform vec3 uSun,uSky,uWarm;uniform float uIn;varying vec3 vW;${NOISE}
+void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));vec3 v=normalize(vW-cameraPosition);float c=abs(dot(n,v));float fr=.045+.95*pow(1.-c,4.);vec3 r=reflect(v,n);
+vec3 o=r.y>0.?skyc(r)*.85:vec3(.33,.29,.24);vec3 i=mix(uWarm*.42,uWarm*.2,smoothstep(.0,-.4,r.y));vec3 k=mix(o,i,uIn);
+float a=mix(.26,.05,uIn);float t=clamp(fr*mix(1.,.55,uIn)+a,0.,.9);vec3 body=mix(vec3(.12,.13,.13),vec3(.55,.6,.6),uIn);gl_FragColor=vec4(mix(body,k,clamp(fr/t+mix(.25,.0,uIn),0.,1.)),t);}` });
+const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.7, 2.0), side: THREE.DoubleSide });
+const sky = new THREE.Mesh(new THREE.SphereGeometry(1200, 40, 24), new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, depthWrite: false,
+  vertexShader: 'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform vec3 uSun,uBg;uniform float uFlatBg;varying vec3 vD;${NOISE}void main(){gl_FragColor=vec4(uFlatBg>.5?uBg:skyc(normalize(vD)),1.);}` }));
+sky.renderOrder = -5; sky.frustumCulled = false; scene.add(sky);
+// leaves: scattered over the crowns of the model's own trees and planters
+const leafMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: THREE.DoubleSide });
+leafMat.onBeforeCompile = s => {
+  for (const k in U) s.uniforms[k] = U[k]; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSky,uWarm,uSunC,uSun;uniform float uIn;varying vec3 vW;')
+    .replace('#include <lights_fragment_end>', 'irradiance+=mix(uSky*(1.7+1.1*inverseTransformDirection(normal,viewMatrix).y),uWarm*1.9,uIn);\n#include <lights_fragment_end>');
+};
+function leafCloud(pos, idx, outdoor) {
+  let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const n = idx.length / 3, cum = new Float32Array(n), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3(), T = new THREE.Vector3(), Q = new THREE.Vector3(), M = new THREE.Vector3(); let sum = 0;
+  const g = (i, v) => v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+  for (let t = 0; t < n; t++) { g(idx[t * 3], A); g(idx[t * 3 + 1], B); g(idx[t * 3 + 2], C); B.sub(A); C.sub(A); const far = outdoor && (A.x < -140 || A.x > 105 || A.z > 95 || A.z < -100); sum += B.cross(C).length() / 2 * (far ? .25 : 1); cum[t] = sum; }
+  const den = outdoor ? small ? 16 : 40 : small ? 330 : 800, size = outdoor ? small ? .55 : .40 : .115, k = Math.min(small ? 160000 : 420000, Math.floor(sum * den)), P3 = new Float32Array(k * 12), N3 = new Float32Array(k * 12), C3 = new Uint8Array(k * 12), I = new Uint32Array(k * 6);
+  const pal = ['6f8f3a', '86a548', '587630', 'a0b862', '92ad50'].map(cols); let t = 0;
+  for (let i = 0; i < k; i++) {
+    const r = (i + rnd()) / k * sum; while (t < n - 1 && cum[t] < r) t++;
+    g(idx[t * 3], A); g(idx[t * 3 + 1], B); g(idx[t * 3 + 2], C); B.sub(A); C.sub(A); N.crossVectors(B, C).normalize(); let u = Math.sqrt(rnd()), w = rnd(); Q.copy(A).addScaledVector(B, u * (1 - w)).addScaledVector(C, u * w).addScaledVector(N, (rnd() * 1.9 - 1.05) * size * (outdoor ? 1.3 : .75));
+    T.set(rnd() - .5, rnd() - .5, rnd() - .5).normalize(); M.crossVectors(T, N).normalize(); T.crossVectors(M, N).addScaledVector(N, rnd() - .3).normalize(); const L = size * (.6 + rnd() * .7), w2 = L * .46; N.addScaledVector(T, rnd() - .5); N.y += .55; N.normalize();
+    const c = pal[Math.floor(rnd() * 5)], s = .8 + rnd() * .35;
+    for (let q = 0; q < 4; q++) { const a = q === 0 ? -.5 : q === 2 ? .5 : 0, b = q === 1 ? .5 : q === 3 ? -.5 : 0, o = (i * 4 + q) * 3; P3[o] = Q.x + T.x * a * L + M.x * b * w2; P3[o + 1] = Q.y + T.y * a * L + M.y * b * w2; P3[o + 2] = Q.z + T.z * a * L + M.z * b * w2; N3[o] = N.x; N3[o + 1] = N.y; N3[o + 2] = N.z; C3[o] = Math.min(255, c.r * 255 * s); C3[o + 1] = Math.min(255, c.g * 255 * s); C3[o + 2] = Math.min(255, c.b * 255 * s); }
+    I.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6);
+  }
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P3, 3)); G.setAttribute('normal', new THREE.BufferAttribute(N3, 3)); G.setAttribute('color', new THREE.BufferAttribute(C3, 3, true)); G.setIndex(new THREE.BufferAttribute(I, 1)); return new THREE.Mesh(G, leafMat);
+}
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .12; controls.maxPolarAngle = 1.5; controls.minDistance = 4; controls.maxDistance = 520; controls.zoomToCursor = true;
+let still = 0; const draw = () => { still = 0; };
+controls.addEventListener('change', draw);
+
+const parts = []; // {f, l, m, mesh}
+async function unpack(b64) {
+  const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+}
+async function addPart(r) {
+  const b = await unpack(r.d), n = r.n, m = r.t * 3, pos = new Float32Array(n * 3); let o = 0; const sc = r.s.map(v => v / 65535);
+  for (let a = 0; a < 3; a++) {
+    let v = 0;
+    for (let i = 0; i < n; i++) { v = (v + b[o + i] + (b[o + n + i] << 8)) & 65535; const w = r.o[a] + v * sc[a]; if (a === 0) pos[i * 3] = w - OX; else if (a === 1) pos[i * 3 + 2] = OY - w; else pos[i * 3 + 1] = w; }
+    o += 2 * n;
+  }
+  const idx = n > 65535 ? new Uint32Array(m) : new Uint16Array(m); let v = 0;
+  for (let i = 0; i < m; i++) { const z = (b[o + i] | b[o + m + i] << 8 | b[o + 2 * m + i] << 16 | b[o + 3 * m + i] << 24) >>> 0; v += (z >>> 1) ^ -(z & 1); idx[i] = v; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+  const gl = r.m === 'glass', li = r.m === 'light', mesh = new THREE.Mesh(g, gl ? glassMat : li ? lightMat : material(r.f, r.m));
+  mesh.castShadow = !gl && !li && r.m !== 'floor'; mesh.receiveShadow = !gl && !li; if (gl) mesh.renderOrder = 2; mesh.matrixAutoUpdate = false;
+  if (r.m === 'leaf') { const c = leafCloud(pos, idx, r.f === 'S'); c.castShadow = c.receiveShadow = true; c.matrixAutoUpdate = false; mesh.add(c); }
+  parts.push({ f: r.f, l: r.l, m: r.m, mesh }); scene.add(mesh);
+}
+async function addVolume(r) {
+  const b = await unpack(r.d), [nx, ny] = r.n, L = 24, n = nx * ny * L, t = new Uint8Array(n * 4);
+  for (let c = 0; c < 3; c++) for (let l = 0; l < L * ny; l++) { let v = 0; for (let x = 0; x < nx; x++) { const i = l * nx + x; v = (v + b[c * n + i]) << 24 >> 24; t[i * 4 + c] = v * 4; } }
+  const T = new THREE.DataArrayTexture(t, nx, ny, L); T.minFilter = T.magFilter = THREE.LinearFilter; T.needsUpdate = true;
+  const u = vols[r.f]; u.T.value = T; u.B.value.set(...r.b); u.H.value.set(...r.h); u.Z.value = r.z; u.has.value = 1; draw();
+}
+const files = {};
+function loadFile(name, prog) {
+  return files[name] ??= (async () => {
+    const r = await fetch(name + '.json'); if (!r.ok) throw new Error(name);
+    const rd = r.body.getReader(), chunks = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; prog?.(got); }
+    for (const rec of JSON.parse(await new Blob(chunks).text())) await (rec.h ? addVolume(rec) : addPart(rec));
+    apply();
+  })();
+}
+
+// ---------- light for each kind of view ----------
+// sun from its real late-afternoon bearing (north lies 30.6 degrees from plan +x)
+let lookNow = '', mirrorY = null, sunAt = new THREE.Vector3(1e9, 0, 0), exposure = 1;
+const SUNS = { street: [118, 24, 5.2], whole: [128, 34, 4.6], inside: [115.6, 15, 5.5], base: [115, 60, 0], cut: [128, 52, 3.4] };
+function setLook(k, f) {
+  lookNow = k; let [az, el, st] = SUNS[k]; if (k === 'inside' && cur?.l) [az, el] = cur.l; if (k === 'inside' && !cur?.l) st = 3; if (k === 'street' && cur?.v) az = Math.atan2(cur.v[1] - cur.v[4], cur.v[0] - cur.v[3]) * 180 / Math.PI + 38; const a = az * Math.PI / 180, e = el * Math.PI / 180, ins = k === 'inside' || k === 'base';
+  U.uSun.value.set(Math.cos(a) * Math.cos(e), Math.sin(e), -Math.sin(a) * Math.cos(e)); sun.color.setRGB(1, k === 'cut' ? .86 : .74, k === 'cut' ? .70 : .48); sun.intensity = st;
+  U.uIn.value = ins ? 1 : 0; U.uWarm.value.setRGB(1.13, .915, .735); U.uSky.value.setRGB(.86, .88, .92).multiplyScalar(ins ? .95 : k === 'cut' ? .95 : .78); U.uBounce.value.setRGB(1, .74, .48).multiplyScalar(ins ? 5 : 3); U.uGlow.value = k === 'cut' ? 0 : .62;
+  exposure = { inside: 1.28, base: 1.35, street: .92, whole: .86, cut: 1.02 }[k];
+  U.uFlatBg.value = k === 'cut' ? 1 : 0; mirrorY = ins ? fl(f).z + (k === 'base' ? 0 : .006) : null; U.uMirY.value = mirrorY ?? -99;
+  sunAt.set(1e9, 0, 0); if (mode !== 'eye') sunWide(); draw();
+}
+function sunBox(c, r, d) { const s = sun.shadow.camera; sun.target.position.copy(c); sun.position.copy(c).addScaledVector(U.uSun.value, d); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); Object.assign(s, { left: -r, right: r, top: r, bottom: -r, near: 1, far: d * 2 }); s.updateProjectionMatrix(); sun.shadow.normalBias = 0; renderer.shadowMap.needsUpdate = true; draw(); }
+function sunWide() { sunBox(new THREE.Vector3(0, 0, -4), 122, 220); }
+function sunNear() { if (sunAt.distanceTo(camera.position) > 7) { sunAt.copy(camera.position); sunBox(new THREE.Vector3(sunAt.x, sunAt.y, sunAt.z), lookNow === 'street' ? 62 : 36, 130); } }
+
+// ---------- state ----------
+let floor = 'S', cur = null, mode = 'whole', names = true, furn = true;   // mode: whole | above | eye
+const inFile = f => 'c-inside-' + f.toLowerCase();
+function apply() {
+  const cf = cur ? cur.f : floor, out = cf === 'S', whole = mode === 'whole' || (out && mode === 'above'), eye = mode === 'eye', lv = FO[cf];
+  for (const p of parts) {
+    let v; const inner = p.l === 'in' || p.l === 'furn';
+    if (p.f === 'S') v = cf !== 'B' || whole || eye;
+    else if (whole) v = !inner && p.f !== 'B';
+    else if (eye) v = inner ? out ? p.f !== 'B' : Math.abs(FO[p.f] - lv) <= 1 : p.f !== 'B' || lv <= 1;
+    else v = (inner ? p.f === cf : FO[p.f] <= lv && (p.f !== 'B' || cf === 'B')) && p.m !== 'light';
+    if (p.l === 'furn' && !furn) v = false;
+    p.mesh.visible = v;
+  }
+  setLook(eye ? out ? 'street' : cf === 'B' ? 'base' : 'inside' : whole ? 'whole' : 'cut', cf);
+  camera.near = eye ? .1 : 2; camera.updateProjectionMatrix();
+  document.body.classList.toggle('inside', eye);
+  document.body.classList.toggle('has', !!(cur ? cur.r : mode === 'whole'));
+  controls.enabled = !eye;
+  mark.visible = !!cur?.p && mode === 'above';
+  $('whole').setAttribute('aria-pressed', mode === 'whole'); $('above').setAttribute('aria-pressed', mode === 'above'); $('eye').setAttribute('aria-pressed', eye);
+  if (eye) for (const f of ['B', 'GF', '1F', '2F', '3F', '4F']) if (out ? f === 'GF' : Math.abs(FO[f] - lv) <= 1) need(f).catch(() => { });
+  draw();
+}
+const mark = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xc4532a, toneMapped: false, transparent: true, opacity: .34, depthWrite: false, side: THREE.DoubleSide }));
+mark.renderOrder = 1; scene.add(mark);
+function setMark(p) {
+  if (!p?.p) return;
+  mark.geometry.dispose();
+  mark.geometry = new THREE.ShapeGeometry(new THREE.Shape(p.p.map(q => new THREE.Vector2(q[0] - OX, q[1] - OY)))).rotateX(-Math.PI / 2);
+  mark.position.y = p.z + .04;
+}
+
+// ---------- camera moves ----------
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let fly = null;
+function flyTo(pos, tgt, jump) {
+  if (jump || calm.matches) { fly = null; camera.position.copy(pos); controls.target.copy(tgt); controls.update(); draw(); return; }
+  fly = { a: camera.position.clone(), b: pos, c: controls.target.clone(), d: tgt, t: performance.now() }; draw();
+}
+function sizeOf(p) { return p.s || Math.max(p.b[2] - p.b[0], p.b[3] - p.b[1], 5); }
+function fit(size) { const t = Math.tan(camera.fov * Math.PI / 360); return size / 2 / (t * Math.min(1, camera.aspect)); }
+function setFov(f) { camera.fov = f; camera.updateProjectionMatrix(); }
+function viewAll(jump) {
+  setFov(38); const d = Math.max(fit(212), 215), az = 118 * Math.PI / 180, po = 58 * Math.PI / 180, t = V(341, 68, 4);
+  flyTo(new THREE.Vector3(t.x + d * Math.sin(po) * Math.cos(az), t.y + d * Math.cos(po), t.z - d * Math.sin(po) * Math.sin(az)), t, jump);
+}
+function viewFloor(f, jump) {
+  if (f === 'S') return viewAll(jump);
+  setFov(38); const t = f === 'B' ? V(327, 48, -2.85) : V(338, 66, fl(f).z), d = f === 'B' ? Math.max(fit(168), 120) : Math.max(fit(182), 150), po = .5, az = -Math.PI / 2;
+  flyTo(new THREE.Vector3(t.x, t.y + d * Math.cos(po), t.z + d * Math.sin(po)), t, jump);
+}
+function viewAbove(p, jump) {
+  setFov(38); const s = sizeOf(p), t = V(p.c[0], p.c[1], p.z + (p.p ? .8 : 1.5));
+  if (p.b && p.p) { t.x = (p.b[0] + p.b[2]) / 2 - OX; t.z = OY - (p.b[1] + p.b[3]) / 2; }
+  const d = Math.max(fit(s * 1.45), 11), out = p.f === 'S';
+  const po = out ? 1.02 : Math.min(.68, .3 + s / 80);
+  let az = p.az !== undefined ? p.az * Math.PI / 180 : Math.atan2(-(camera.position.z - controls.target.z), camera.position.x - controls.target.x);
+  if (mode === 'eye' || !isFinite(az)) az = -Math.PI / 2;
+  flyTo(new THREE.Vector3(t.x + d * Math.sin(po) * Math.cos(az), t.y + d * Math.cos(po), t.z - d * Math.sin(po) * Math.sin(az)), t, jump);
+}
+const look = { yaw: 0, pitch: 0 };
+function viewEye(p) {
+  fly = null; setFov(camera.aspect < 1 ? 78 : 66);
+  if (p.v) { camera.position.copy(V(p.v[0], p.v[1], p.v[2])); const d = V(p.v[3], p.v[4], p.v[5]).sub(camera.position); look.yaw = Math.atan2(-d.z, d.x); look.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }
+  else { camera.position.copy(V(p.e[0], p.e[1], p.z + 1.62)); look.yaw = p.e[2]; look.pitch = -.1; }
+  aim();
+}
+function aim() {
+  if (mode === 'eye') sunNear();
+  look.pitch = Math.max(-1.3, Math.min(1.3, look.pitch));
+  camera.up.set(0, 1, 0);
+  camera.lookAt(camera.position.x + Math.cos(look.yaw) * Math.cos(look.pitch), camera.position.y + Math.sin(look.pitch), camera.position.z - Math.sin(look.yaw) * Math.cos(look.pitch)); draw();
+}
+
+// ---------- going places ----------
+const sub = p => p.a ? `${p.f === 'B' ? 'Basement' : p.id}, about ${p.a < 10 ? p.a.toFixed(1) : Math.round(p.a)} m²` : fl(p.f).n.split(':')[0];
+function caption(p) { $('hn').textContent = p ? p.n : floor === 'S' ? 'Whole building' : fl(floor).n.split(':')[0]; $('hs').textContent = p ? (p.a ? `${fl(p.f).n.split(':')[0]}, ${sub(p).split(', ').pop()}` : fl(p.f).n.split(':')[0]) : floor === 'S' ? 'Pick a name to go there' : 'Click a room or pick a name'; }
+let busy = 0;
+async function need(f, wait) {
+  if (f === 'S') return;
+  const job = Promise.all([loadFile(inFile(f)), loadFile('l-light-' + f.toLowerCase())]); if (!wait) return job;
+  const n = ++busy; $('hs').textContent = 'Loading the rooms'; await job; return n === busy;
+}
+async function go(p, m, opt = {}) {
+  const jump = opt.jump;
+  if (floor !== p.f) { floor = p.f; if (!$('q').value) list(); paintFloors(); }
+  const was = mode; cur = p; m = m || (mode === 'above' && opt.keep ? 'above' : 'eye');
+  if (m === 'above') { viewAbove(p, jump || was === 'eye'); }
+  mode = m; setMark(p); if (m === 'eye') viewEye(p);
+  apply(); if (m === 'eye') aim(); caption(p); current(); makeLabels(); nextPlaces();
+  if (location.hash.slice(1) !== p.id) try { history.replaceState(null, '', '#' + p.id); } catch { }
+  if (innerWidth <= 760 && !opt.keep) sheet(false);
+  try { if (await need(p.f, true) && cur === p) caption(p); } catch { $('hs').textContent = 'The rooms did not load. Reload the page to try again.'; }
+}
+function goFloor(f, jump) {
+  floor = f; cur = null; const was = mode; mode = f === 'S' ? 'whole' : 'above'; $('q').value = '';
+  viewFloor(f, jump || was === 'eye'); apply(); list(); paintFloors(); caption(null); makeLabels(); nextPlaces();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { }
+  need(f).catch(() => { });
+}
+
+// ---------- list ----------
+function row(p, withFloor) {
+  const b = document.createElement('button'), s = document.createElement('span'), m = document.createElement('small');
+  s.textContent = p.n; m.textContent = withFloor ? fl(p.f).n.split(':')[0] : p.a ? (p.f === 'B' ? '' : p.id) : ''; b.append(s, m); b.dataset.id = p.id; b.onclick = () => go(p); return b;
+}
+function list() {
+  const L = $('list'), q = $('q').value.trim().toLowerCase(); L.textContent = ''; L.scrollTop = 0;
+  if (q) {
+    const w = q.replace(/cafe/g, 'café').split(/\s+/), hit = P.filter(p => { const t = (p.n + ' ' + p.id + ' ' + fl(p.f).n + ' ' + p.k).toLowerCase(); return w.every(x => t.includes(x)); });
+    hit.sort((a, b) => (b.n.toLowerCase().includes(w[0]) - a.n.toLowerCase().includes(w[0])));
+    if (!hit.length) { const e = document.createElement('p'); e.textContent = 'No place has that name. Try “meeting”, “studio” or a room code such as GF-046.'; L.append(e); }
+    else { const h = document.createElement('h2'); h.textContent = hit.length === 1 ? '1 place' : hit.length + ' places'; L.append(h, ...hit.map(p => row(p, true))); }
+  } else for (const k of KINDS) {
+    const g = P.filter(p => p.f === floor && p.k === k); if (!g.length) continue;
+    if (g[0].a) g.sort((a, b) => k === 'Numbered offices' ? a.n.localeCompare(b.n, 'en', { numeric: true }) : b.a - a.a);
+    const h = document.createElement('h2'); h.textContent = k; L.append(h, ...g.map(p => row(p)));
+  }
+  $('fname').textContent = q ? 'All floors' : fl(floor).n; current();
+}
+function current() {
+  for (const b of $('list').querySelectorAll('button')) { const on = cur?.id === b.dataset.id; b.toggleAttribute('aria-current', on); if (on) { b.setAttribute('aria-current', 'true'); const r = b.getBoundingClientRect(), l = $('list').getBoundingClientRect(); if (r.top < l.top || r.bottom > l.bottom) $('list').scrollTop += r.top - l.top - l.height / 3; } }
+}
+FL.forEach(f => { const b = document.createElement('button'); b.textContent = f.t; b.dataset.f = f.k; b.setAttribute('aria-label', f.n); if (f.k === 'S') b.style.gridColumn = '1/-1'; b.onclick = () => goFloor(f.k); $('floors').append(b); });
+function paintFloors() { for (const b of $('floors').children) b.setAttribute('aria-pressed', b.dataset.f === floor); }
+
+// ---------- labels ----------
+let labs = [];
+const low = p => Math.max(0, KINDS.indexOf(p.k) - 6);
+function makeLabels() {
+  const box = $('labels'); box.textContent = ''; labs = [];
+  if (mode === 'eye' || !names) { if (mode === 'eye') return; }
+  $('go').textContent = '';
+  const f = cur ? cur.f : floor, set = P.filter(p => p.f === f && (names || p === cur));
+  set.sort((a, b) => (b === cur) - (a === cur) || (!b.a) - (!a.a) || low(a) - low(b) || b.a - a.a);
+  for (const p of set) { const b = document.createElement('button'); b.textContent = p.n; b.tabIndex = -1; if (p === cur) b.className = 'on'; b.onclick = () => go(p); b.addEventListener('wheel', e => { e.preventDefault(); canvas.dispatchEvent(new WheelEvent('wheel', e)); }, { passive: false }); box.append(b); b.style.display = 'block'; const w = b.offsetWidth, h = b.offsetHeight; b.style.display = 'none'; labs.push({ p, b, w, h, v: V(p.c[0], p.c[1], p.z + (p.f === 'S' ? 4 : 1.4)) }); }
+  draw();
+}
+const tv = new THREE.Vector3();
+function placeLabels(W, H) {
+  const used = []; const hr = $('here'), br = $('bar');
+  used.push([hr.offsetLeft, hr.offsetTop, hr.offsetLeft + hr.offsetWidth, hr.offsetTop + hr.offsetHeight], [0, br.offsetTop - 4, W, H]);
+  for (const l of labs) {
+    tv.copy(l.v).project(camera); const x = (tv.x + 1) / 2 * W - l.w / 2, y = (1 - tv.y) / 2 * H - l.h / 2;
+    let ok = tv.z < 1 && x > 4 && y > 4 && x + l.w < W - 4 && y + l.h < H - 4;
+    if (ok) for (const u of used) if (x < u[2] + 4 && x + l.w > u[0] - 4 && y < u[3] + 4 && y + l.h > u[1] - 4) { ok = false; break; }
+    if (ok) { used.push([x, y, x + l.w, y + l.h]); l.b.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; }
+    if (l.on !== ok) { l.on = ok; l.b.style.display = ok ? 'block' : 'none'; }
+  }
+}
+
+// ---------- pointer: click a room, look around ----------
+const has = (poly, x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+const roomAt = (f, x, y) => P.filter(p => p.f === f && p.p && has(p.p, x, y)).sort((a, b) => a.a - b.a)[0];
+let dn = null; const ray = new THREE.Raycaster();
+canvas.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, m: 0 }; if (mode === 'eye') canvas.setPointerCapture(e.pointerId); if (fly) { fly = null; } });
+canvas.addEventListener('pointermove', e => {
+  if (!dn) return; dn.m = Math.max(dn.m, Math.hypot(e.clientX - dn.x, e.clientY - dn.y));
+  if (mode === 'eye') { const k = camera.fov / 57.3 / stage.clientHeight * 1.2; look.yaw += (e.clientX - dn.lx) * k; look.pitch += (e.clientY - dn.ly) * k; aim(); }
+  dn.lx = e.clientX; dn.ly = e.clientY;
+});
+addEventListener('pointerup', e => {
+  if (dn && dn.m < 6 && e.target === canvas && mode === 'above' && (cur ? cur.f : floor) !== 'S') {
+    const r = canvas.getBoundingClientRect(), f = cur ? cur.f : floor;
+    ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
+    const h = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -fl(f).z), new THREE.Vector3());
+    const p = h && roomAt(f, h.x + OX, OY - h.z); if (p) go(p, 'above', { keep: true });
+  }
+  dn = null;
+});
+addEventListener('pointercancel', () => { dn = null; });
+canvas.addEventListener('wheel', e => { if (mode === 'eye') { e.preventDefault(); step(-Math.sign(e.deltaY) * .7, 0); } }, { passive: false });
+
+// ---------- walking ----------
+const keys = new Set(), KM = { ArrowUp: 'w', ArrowDown: 's', ArrowLeft: 'q', ArrowRight: 'e', w: 'w', a: 'a', s: 's', d: 'd', q: 'q', e: 'e' };
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || mode !== 'eye' || e.ctrlKey || e.metaKey || e.altKey) return; const k = KM[e.key] || KM[e.key.toLowerCase()]; if (k) { keys.add(k); e.preventDefault(); draw(); } });
+addEventListener('keyup', e => { keys.delete(KM[e.key] || KM[e.key.toLowerCase()]); });
+addEventListener('blur', () => keys.clear());
+for (const b of $('pad').children) { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); keys.add(k); draw(); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => keys.delete(k)); b.addEventListener('contextmenu', e => e.preventDefault()); b.onclick = e => { if (e.detail === 0) { if ('qe'.includes(k)) { look.yaw += k === 'q' ? .3 : -.3; aim(); } else step(k === 'w' ? 1 : k === 's' ? -1 : 0, k === 'd' ? 1 : k === 'a' ? -1 : 0); } }; }
+function step(f, s) {
+  camera.position.x += Math.cos(look.yaw) * f + Math.sin(look.yaw) * s; camera.position.z += -Math.sin(look.yaw) * f + Math.cos(look.yaw) * s;
+  aim(); if (cur && cur.f !== 'S') { const p = roomAt(cur.f, camera.position.x + OX, OY - camera.position.z); if (p && p !== cur) { cur = p; setMark(p); caption(p); current(); document.body.classList.toggle('has', !!p.r); }
+  }
+  if (performance.now() - npT > 600) { npT = performance.now(); nextPlaces(); }
+  if (0) { }
+}
+
+// ---------- arrows to the next places ----------
+let npT = 0, arrows = [];
+const spot = p => p.v ? [p.v[0], p.v[1]] : [p.e[0], p.e[1]];
+function nextPlaces() {
+  const box = $('go'); if (mode !== 'eye' || !cur) { box.textContent = ''; arrows = []; return; }
+  const x = camera.position.x + OX, y = OY - camera.position.z, set = [];
+  for (const p of P) {
+    if (p.f !== cur.f || p === cur || p.k === 'Washrooms') continue;
+    const s = p.p ? p.c : spot(p), d = Math.hypot(s[0] - x, s[1] - y); if (d < 2.5) continue;
+    set.push({ p, d: d * (low(p) ? 1.7 : 1) * (p.k === 'Main spaces' || p.k.startsWith('Court') ? .7 : 1), a: Math.atan2(s[1] - y, s[0] - x) });
+  }
+  set.sort((a, b) => a.d - b.d); const take = [];
+  for (const s of set) { if (take.every(t => Math.abs(Math.atan2(Math.sin(t.a - s.a), Math.cos(t.a - s.a))) > .72)) take.push(s); if (take.length === 7) break; }
+  box.textContent = ''; arrows = take.map(s => {
+    const b = document.createElement('button'), t = document.createElement('span'); b.innerHTML = '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 20 13h-5.500v7h-7v-7H2z"/></svg>'; t.textContent = s.p.n; b.append(t); b.setAttribute('aria-label', 'Go to ' + s.p.n); b.onclick = () => glide(s.p); box.append(b);
+    b.style.display = 'flex'; const w = b.offsetWidth; b.style.display = 'none'; return { b, a: s.a, w };
+  }); draw();
+}
+function placeArrows(W, H) {
+  const base = H * (H < 520 ? .56 : .66), used = [], br = $('bar').offsetTop, pd = innerWidth > 0 && $('pad').offsetParent !== null ? $('pad') : null, f = Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
+  for (const r of arrows) {
+    let d = Math.atan2(Math.sin(look.yaw - r.a), Math.cos(look.yaw - r.a)), ok = Math.abs(d) < 1.15, x = 0, y = 0;
+    if (ok) {
+      const u = Math.tan(d) / f; ok = Math.abs(u) < 1.02;
+      if (ok) { x = Math.max(8, Math.min(W - r.w - 8, (u + 1) / 2 * W - r.w / 2)); y = base + Math.tan(look.pitch) * H * .5; y = Math.max(86, Math.min(br - 54, y));
+        for (let k = 0; k < 4; k++) if (used.some(q => x < q[0] + q[2] + 6 && x + r.w + 6 > q[0] && Math.abs(y - q[1]) < 50)) y -= 52;
+        if (pd && x + r.w > pd.offsetLeft - 6 && y + 48 > pd.offsetTop - 4) x = pd.offsetLeft - r.w - 10;
+        ok = y > 80 && x > 4; if (ok) used.push([x, y, r.w]); }
+    }
+    r.b.style.display = ok ? 'flex' : 'none'; if (ok) { r.b.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; r.b.firstChild.style.transform = `rotate(${(d * 57.3).toFixed(0)}deg)`; }
+  }
+}
+let walk = null;
+function glide(p) {
+  if (calm.matches) return go(p, 'eye', { keep: true });
+  const a = camera.position.clone(), y0 = look.yaw, p0 = look.pitch; go(p, 'eye', { keep: true });
+  const b = camera.position.clone(), y1 = look.yaw, p1 = look.pitch; let dy = Math.atan2(Math.sin(y1 - y0), Math.cos(y1 - y0));
+  walk = { a, b, y0, dy, p0, p1, t: performance.now(), n: Math.min(2200, 700 + a.distanceTo(b) * 45) }; camera.position.copy(a); look.yaw = y0; look.pitch = p0; aim();
+}
+// ---------- her renders ----------
+const RN = { reception: 'Reception', 'client-lounge': 'Client lounge', studio: 'Design studio', 'drop-off': 'Arrival at the drop-off', 'entrance-garden': 'Entrance garden', 'south-garden': 'South garden and deck', 'birds-eye': 'Bird’s-eye view', courtyard: 'Inside a courtyard', 'spiral-stair': 'Main spiral stair', cafe: 'Café', 'first-floor-desks': 'Sales and marketing desks', boardroom: 'Meeting room' };
+let ri = 0;
+function photo(i) { const L = cur ? cur.r : ['birds-eye']; if (!L) return; ri = i % L.length; $('pi').src = 'render/' + L[ri] + '.jpg'; $('pi').alt = 'Render: ' + RN[L[ri]]; $('pc').textContent = RN[L[ri]] + ', render from the final panels'; $('pn').style.display = L.length > 1 ? 'block' : 'none'; $('photo').classList.add('on'); $('px').focus(); }
+$('see').onclick = () => photo(0); $('pn').onclick = () => photo(ri + 1); $('px').onclick = () => { $('photo').classList.remove('on'); $('see').focus(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('photo').classList.remove('on'); });
+
+// ---------- buttons ----------
+$('whole').onclick = () => goFloor('S');
+$('above').onclick = () => { if (cur) go(cur, 'above', { keep: true }); else if (floor === 'S') go(byId['main-entrance'], 'above', { keep: true }); else goFloor(floor); };
+$('eye').onclick = () => go(cur || (floor === 'S' ? byId['main-entrance'] : P.filter(p => p.f === floor && (p.e || floor === 'B')).sort((a, b) => (b.k === 'Main spaces') - (a.k === 'Main spaces') || (b.a || 0) - (a.a || 0))[0]), 'eye', { keep: true });
+$('names').onclick = () => { names = !names; $('names').setAttribute('aria-pressed', names); makeLabels(); };
+$('furn').onclick = () => { furn = !furn; $('furn').setAttribute('aria-pressed', furn); apply(); };
+$('q').oninput = list;
+$('q').onkeydown = e => { if (e.key === 'Enter') $('list').querySelector('button')?.click(); };
+function sheet(open) { document.body.classList.toggle('shut', !open); $('sheet').textContent = open ? 'Hide list' : 'Show list'; $('sheet').setAttribute('aria-expanded', open); }
+$('sheet').onclick = () => sheet(document.body.classList.contains('shut'));
+
+// ---------- picture: scene, contact shading, then smoothing while the view is still ----------
+let W = 0, H = 0, PW = 0, PH = 0; const N_STILL = 20;
+const RT = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...o });
+const main = RT({ samples: small ? 0 : 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }), sumA = RT({ depthBuffer: false, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), sumB = sumA.clone(), mir = RT(); let acc = [sumA, sumB];
+renderer.getContext().getExtension('EXT_color_buffer_float'); renderer.getContext().getExtension('OES_texture_float_linear');
+U.uMir.value = mir.texture;
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
+const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const aoMat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { c: { value: main.texture }, d: { value: main.depthTexture }, p: { value: null }, k: { value: 0 }, I: { value: new THREE.Matrix4() }, J: { value: new THREE.Matrix4() }, r: { value: 1 }, px: { value: new THREE.Vector2() }, s: { value: 0 } }, vertexShader: VS, fragmentShader: `
+varying vec2 v;uniform sampler2D c,d,p;uniform float k,r,s;uniform mat4 I,J;uniform vec2 px;
+vec3 P(vec2 u){vec4 q=I*vec4(u*2.-1.,texture2D(d,u).x*2.-1.,1.);return q.xyz/q.w;}
+void main(){vec3 col=texture2D(c,v).rgb;float z=texture2D(d,v).x;float ao=1.;
+ if(z<.99999){vec3 a=P(v),x1=P(v+vec2(px.x,0.))-a,x2=a-P(v-vec2(px.x,0.)),y1=P(v+vec2(0.,px.y))-a,y2=a-P(v-vec2(0.,px.y));vec3 n=normalize(cross(abs(x1.z)<abs(x2.z)?x1:x2,abs(y1.z)<abs(y2.z)?y1:y2));
+  float o=0.,an=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+s*.61803)*6.2832;
+  for(int i=0;i<10;i++){float f=(float(i)+.5)/10.;float t=an+float(i)*2.39996;float y=1.-f*.95,m=sqrt(1.-y*y);vec3 T=normalize(cross(n,abs(n.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))),B=cross(n,T);vec3 q=a+n*.012*r+(T*cos(t)*m+B*sin(t)*m+n*y)*r*(.12+.88*fract(f*7.13+s*.37));
+   vec4 e=J*vec4(q,1.);vec2 u=e.xy/e.w*.5+.5;vec3 w=P(u);float g=w.z-q.z;o+=step(.015*r,g)*smoothstep(2.2*r,.6*r,g);}
+  ao=1.-o/10.*.85;ao=mix(ao,1.,smoothstep(120.,320.,-a.z));}
+ col*=mix(vec3(ao*.92,ao*.86,ao*.80)+(1.-ao)*0.,vec3(1.),step(1.,ao));
+ col=min(col,vec3(14.));gl_FragColor=vec4(k>0.?mix(texture2D(p,v).rgb,col,1./(k+1.)):col,1.);}` });
+const outMat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { c: { value: null }, e: { value: 1 }, px: { value: new THREE.Vector2() }, vg: { value: 0 } }, vertexShader: VS, fragmentShader: `
+varying vec2 v;uniform sampler2D c;uniform float e,vg;uniform vec2 px;
+vec3 T(vec3 x){x*=.62;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){vec3 a=texture2D(c,v).rgb;vec3 b=vec3(0.);for(int i=0;i<12;i++){float t=float(i)*2.39996,r=sqrt(float(i)+.5)*5.5;b+=max(texture2D(c,v+vec2(cos(t),sin(t))*r*px).rgb-1.1,0.);}
+ a+=min(b/12.,vec3(2.))*.16;a*=e;a=T(a);float l=dot(a,vec3(.3,.59,.11));a=mix(vec3(l),a,.93);a=mix(a,a*a*(3.-2.*a),.14);vec2 q=v-.5;a*=1.-dot(q,q)*vg;
+ a=mix(a*12.92,1.055*pow(max(a,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,a));gl_FragColor=vec4(a,1.);}` });
+function pass(m, t) { quad.material = m; renderer.setRenderTarget(t); renderer.render(qs, qc); }
+const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
+const mc = new THREE.PerspectiveCamera(), BIAS = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1);
+function mirror() {
+  if (mirrorY === null || mode !== 'eye') return;
+  const p = camera.position, d = camera.getWorldDirection(new THREE.Vector3()); mc.copy(camera, false); mc.position.set(p.x, 2 * mirrorY - p.y, p.z); mc.up.set(0, -1, 0); mc.lookAt(mc.position.x + d.x, mc.position.y - d.y, mc.position.z + d.z); mc.clearViewOffset(); mc.near = .1; mc.updateProjectionMatrix(); mc.updateMatrixWorld();
+  // keep only what stands above the floor
+  const pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -mirrorY - .01).applyMatrix4(mc.matrixWorldInverse), c4 = new THREE.Vector4(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant), M = mc.projectionMatrix.elements, q = new THREE.Vector4((Math.sign(c4.x) + M[8]) / M[0], (Math.sign(c4.y) + M[9]) / M[5], -1, (1 + M[10]) / M[14]);
+  U.uMirM.value.copy(BIAS).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);
+  c4.multiplyScalar(2 / c4.dot(q)); M[2] = c4.x; M[6] = c4.y; M[10] = c4.z + 1; M[14] = c4.w; mc.projectionMatrixInverse.copy(mc.projectionMatrix).invert();
+  const hid = parts.filter(x => x.mesh.visible && (x.m === 'floor' || x.m === 'bfloor')); for (const x of hid) x.mesh.visible = false;
+  const y = U.uMirY.value; U.uMirY.value = -99; U.uMir.value = blank; sky.position.copy(mc.position); renderer.setRenderTarget(mir); renderer.clear(); renderer.render(scene, mc); U.uMirY.value = y; U.uMir.value = mir.texture; for (const x of hid) x.mesh.visible = true;
+}
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+function picture() {
+  if (still > N_STILL) return; if (still === N_STILL) stage.dataset.done = 1; else if (!still) stage.dataset.done = 0;
+  const k = still++; if (k === 0) { mirror(); }
+  const jx = k ? halton(k, 2) - .5 : 0, jy = k ? halton(k, 3) - .5 : 0; camera.setViewOffset(PW, PH, jx, jy, PW, PH); camera.updateMatrixWorld();
+  U.uJit.value.set((halton(k + 1, 5) - .5) * .012, (halton(k + 1, 7) - .5) * .03); sky.position.copy(camera.position);
+  renderer.setRenderTarget(main); renderer.clear(); renderer.render(scene, camera);
+  const u = aoMat.uniforms; u.p.value = acc[0].texture; u.k.value = k; u.s.value = k; u.I.value.copy(camera.projectionMatrixInverse); u.J.value.copy(camera.projectionMatrix); u.r.value = mode === 'eye' ? .55 : mode === 'above' && (cur ? cur.f : floor) !== 'S' ? 1.1 : 2.2;
+  pass(aoMat, acc[1]); acc.reverse(); outMat.uniforms.c.value = acc[0].texture; outMat.uniforms.e.value = exposure; outMat.uniforms.vg.value = mode === 'eye' ? .34 : .12; pass(outMat, null);
+}
+function size() {
+  W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; renderer.setSize(W, H, false); PW = renderer.domElement.width; PH = renderer.domElement.height; main.setSize(PW, PH); sumA.setSize(PW, PH); sumB.setSize(PW, PH); mir.setSize(PW >> 1, PH >> 1);
+  aoMat.uniforms.px.value.set(1 / PW, 1 / PH); outMat.uniforms.px.value.set(1 / PW, 1 / PH); camera.aspect = W / H; if (mode === 'eye') camera.fov = W < H ? 78 : 66; camera.updateProjectionMatrix(); draw();
+}
+const ro = new ResizeObserver(size); ro.observe(stage); size(); renderer.autoClear = false;
+function theme() { U.uBg.value.set(getComputedStyle(stage).backgroundColor); draw(); }
+new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', theme); theme();
+let last = 0;
+renderer.setAnimationLoop(t => {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (fly) { const k = Math.min(1, (performance.now() - fly.t) / 1000), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; camera.position.lerpVectors(fly.a, fly.b, e); controls.target.lerpVectors(fly.c, fly.d, e); if (k === 1) fly = null; draw(); }
+  if (walk) { const k = Math.min(1, (performance.now() - walk.t) / walk.n), e = k * k * (3 - 2 * k); camera.position.lerpVectors(walk.a, walk.b, e); look.yaw = walk.y0 + walk.dy * e; look.pitch = walk.p0 + (walk.p1 - walk.p0) * e; if (k === 1) walk = null; aim(); }
+  if (mode === 'eye') { if (keys.size) { const r = 1.5 * dt; if (keys.has('q')) look.yaw += r; if (keys.has('e')) look.yaw -= r; const v = 3.2 * dt; step(((keys.has('w') ? 1 : 0) - (keys.has('s') ? 1 : 0)) * v, ((keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0)) * v); } }
+  else controls.update();
+  if (W && H && still <= N_STILL) { const f = still === 0; picture(); if (f) mode === 'eye' ? placeArrows(W, H) : placeLabels(W, H); }
+});
+
+// ---------- start ----------
+(async () => {
+  try {
+    const got = {}, total = 674118, prog = k => n => { got[k] = n; $('lb').style.width = Math.min(97, 3 + (got.a + (got.b || 0) || 0) / total * 97) + '%'; };
+    got.a = 0;
+    P = await (await fetch('places.json')).json(); byId = Object.fromEntries(P.map(p => [p.id, p]));
+    list(); paintFloors(); caption(null);
+    await Promise.all([loadFile('a-site', prog('a')), loadFile('b-building', prog('b'))]);
+    const h = byId[decodeURIComponent(location.hash.slice(1))];
+    if (h) go(h, 'above', { jump: true }); else goFloor('S', true);
+    $('load').remove();
+    addEventListener('hashchange', () => { const p = byId[location.hash.slice(1)]; if (p && p !== cur) go(p); });
+    for (const f of ['GF', '1F', '2F', '3F', '4F', 'B']) { await new Promise(r => setTimeout(r, 250)); await need(f).catch(() => { }); }
+    document.body.dataset.ready = 1;
+  } catch (e) { console.error(e); const t = $('lt'); if (t) t.textContent = 'The model did not load. Reload the page to try again.'; }
+})();
+</script>
+</body>
+</html>
